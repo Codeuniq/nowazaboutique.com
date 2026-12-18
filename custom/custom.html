@@ -1,0 +1,2475 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width,initial-scale=1">
+   <title>NOWAZA Boutique | Modern Bespoke Fashion Atelier</title>
+   <meta name="description"
+      content="Create your personal NOWAZA abaya. Choose your silhouette, colour, fabric, finish and fit in our bespoke atelier.">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Roboto:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
+   <style>
+      :root {
+         --ink: #30251f;
+         --deep: #38271f;
+         --brown: #5b4032;
+         --paper: #f7f3ec;
+         --cream: #eee5d8;
+         --sand: #d7c5ad;
+         --gold: #b8955b;
+         --gold2: #d3b77e;
+         --muted: #82776c;
+         --line: #dfd4c6;
+         --white: #fffdf9;
+         --serif: 'Marcellus', serif;
+         --sans: 'Roboto', sans-serif;
+         --shadow: 0 18px 55px #3b281b16
+      }
+
+      * {
+         box-sizing: border-box
+      }
+
+      html {
+         scroll-behavior: smooth
+      }
+
+      body {
+         margin: 0;
+         background: var(--paper);
+         color: var(--ink);
+         font-family: var(--sans)
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+         font: inherit
+      }
+
+      button {
+         cursor: pointer
+      }
+
+      a {
+         color: inherit;
+         text-decoration: none
+      }
+
+      .announcement {
+         background: var(--deep);
+         color: #f4eadc;
+         text-align: center;
+         padding: 10px;
+         font-size: 9px;
+         letter-spacing: .22em;
+         text-transform: uppercase
+      }
+
+      .header {
+         position: sticky;
+         top: 0;
+         z-index: 50;
+         background: #f7f3eced;
+         backdrop-filter: blur(14px);
+         border-bottom: 1px solid var(--line)
+      }
+
+      .nav {
+         height: 78px;
+         max-width: 1440px;
+         margin: auto;
+         padding: 0 5vw;
+         display: flex;
+         align-items: center;
+         justify-content: space-between
+      }
+
+      .logo {
+         font: 25px var(--serif);
+         letter-spacing: .22em;
+         text-align: center
+      }
+
+      .logo small {
+         display: block;
+         font: 8px var(--sans);
+         letter-spacing: .38em;
+         margin-top: 4px
+      }
+
+      .navlinks {
+         display: flex;
+         gap: 27px;
+         font-size: 9px;
+         letter-spacing: .16em;
+         text-transform: uppercase
+      }
+
+      .navtools {
+         display: flex;
+         align-items: center;
+         gap: 15px
+      }
+
+      .navtools button {
+         border: 0;
+         background: none;
+         color: var(--ink);
+         font-size: 10px
+      }
+
+      .goldbtn,
+      .darkbtn {
+         border: 1px solid var(--deep);
+         background: var(--deep);
+         color: #fffaf2;
+         padding: 15px 21px;
+         font-size: 9px;
+         letter-spacing: .17em;
+         text-transform: uppercase;
+         transition: .25s
+      }
+
+      .goldbtn {
+         background: var(--gold);
+         border-color: var(--gold);
+         color: #241b15
+      }
+
+      .goldbtn:hover,
+      .darkbtn:hover {
+         background: var(--gold2);
+         border-color: var(--gold2);
+         color: var(--deep)
+      }
+
+      .hero {
+         display: grid;
+         grid-template-columns: 1fr 1fr;
+         min-height: 650px;
+         background: var(--cream);
+         overflow: hidden
+      }
+
+      .hero-copy {
+         padding: 90px 7vw 85px 10vw;
+         display: flex;
+         flex-direction: column;
+         justify-content: center
+      }
+
+      .eyebrow {
+         font-size: 9px;
+         letter-spacing: .27em;
+         text-transform: uppercase;
+         color: var(--gold);
+         font-weight: 700
+      }
+
+      .hero h1 {
+         font: clamp(48px, 6.5vw, 88px)/1.04 var(--serif);
+         font-weight: 400;
+         margin: 22px 0 18px;
+         max-width: 650px
+      }
+
+      .hero h1 i {
+         font-style: normal;
+         color: var(--brown)
+      }
+
+      .hero p {
+         max-width: 420px;
+         font-size: 13px;
+         line-height: 1.9;
+         color: var(--muted)
+      }
+
+      .hero-actions {
+         display: flex;
+         gap: 12px;
+         align-items: center;
+         margin-top: 28px;
+         flex-wrap: wrap
+      }
+
+      .textlink {
+         font-size: 9px;
+         letter-spacing: .15em;
+         text-transform: uppercase;
+         border-bottom: 1px solid var(--gold);
+         padding: 10px 0
+      }
+
+      .hero-meta {
+         margin-top: 55px;
+         display: flex;
+         gap: 35px
+      }
+
+      .hero-meta strong {
+         display: block;
+         font: 22px var(--serif);
+         font-weight: 400
+      }
+
+      .hero-meta span {
+         font-size: 8px;
+         letter-spacing: .14em;
+         color: var(--muted);
+         text-transform: uppercase
+      }
+
+      .hero-image {
+         position: relative;
+         min-height: 600px;
+         background: #d4c4b1;
+         display: grid;
+         place-items: center;
+         overflow: hidden
+      }
+
+      .hero-image:before {
+         content: '';
+         position: absolute;
+         inset: 6% 9%;
+         border: 1px solid #fff8
+      }
+
+      .hero-image img {
+         height: 100%;
+         width: 100%;
+         object-fit: cover;
+         object-position: center 25%;
+         mix-blend-mode: multiply;
+         opacity: .86
+      }
+
+      .hero-caption {
+         position: absolute;
+         bottom: 34px;
+         right: 34px;
+         background: var(--paper);
+         padding: 17px 22px;
+         box-shadow: var(--shadow);
+         font: 16px var(--serif)
+      }
+
+      .hero-caption small {
+         display: block;
+         font: 8px var(--sans);
+         letter-spacing: .18em;
+         color: var(--muted);
+         margin-bottom: 5px
+      }
+
+      .marquee {
+         padding: 17px;
+         text-align: center;
+         border-bottom: 1px solid var(--line);
+         font: 13px var(--serif);
+         letter-spacing: .2em;
+         color: var(--brown)
+      }
+
+      .wrap {
+         max-width: 1440px;
+         margin: auto;
+         padding: 90px 5vw
+      }
+
+      .sectionhead {
+         display: flex;
+         justify-content: space-between;
+         align-items: end;
+         gap: 25px;
+         margin-bottom: 35px
+      }
+
+      .sectionhead h2 {
+         font: clamp(35px, 4vw, 55px) var(--serif);
+         font-weight: 400;
+         margin: 12px 0 0
+      }
+
+      .sectionhead p {
+         max-width: 360px;
+         color: var(--muted);
+         font-size: 11px;
+         line-height: 1.8
+      }
+
+      .toolbar {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         gap: 15px;
+         margin-bottom: 22px;
+         flex-wrap: wrap
+      }
+
+      .filters {
+         display: flex;
+         gap: 8px;
+         flex-wrap: wrap
+      }
+
+      .filter {
+         border: 1px solid var(--line);
+         background: transparent;
+         padding: 10px 14px;
+         font-size: 9px;
+         letter-spacing: .12em;
+         text-transform: uppercase
+      }
+
+      .filter.active {
+         background: var(--deep);
+         border-color: var(--deep);
+         color: white
+      }
+
+      .search {
+         border: 1px solid var(--line);
+         background: var(--white);
+         padding: 11px 14px;
+         width: 220px;
+         font-size: 11px;
+         outline: none
+      }
+
+      .products {
+         display: grid;
+         grid-template-columns: repeat(4, 1fr);
+         gap: 18px
+      }
+
+      .product {
+         background: var(--white);
+         border: 1px solid var(--line);
+         position: relative;
+         transition: .3s
+      }
+
+      .product:hover {
+         transform: translateY(-5px);
+         box-shadow: var(--shadow)
+      }
+
+      .product.selected {
+         outline: 1px solid var(--gold);
+         border-color: var(--gold)
+      }
+
+      .pimage {
+         height: 340px;
+         background: #e9dfd1;
+         position: relative;
+         overflow: hidden
+      }
+
+      .pimage img {
+         width: 100%;
+         height: 100%;
+         object-fit: cover;
+         transition: .6s
+      }
+
+      .product:hover .pimage img {
+         transform: scale(1.04)
+      }
+
+      .code {
+         position: absolute;
+         top: 13px;
+         left: 13px;
+         background: var(--deep);
+         color: #fff;
+         padding: 7px 10px;
+         font-size: 8px;
+         letter-spacing: .15em
+      }
+
+      .heart {
+         position: absolute;
+         right: 12px;
+         top: 12px;
+         border: 0;
+         border-radius: 50%;
+         width: 34px;
+         height: 34px;
+         background: #fffdf0e8;
+         font-size: 17px;
+         color: var(--deep)
+      }
+
+      .pinfo {
+         padding: 17px
+      }
+
+      .pinfo h3 {
+         font: 20px var(--serif);
+         font-weight: 400;
+         margin: 0 0 7px
+      }
+
+      .pinfo p {
+         font-size: 10px;
+         color: var(--muted);
+         line-height: 1.65;
+         min-height: 33px;
+         margin: 0
+      }
+
+      .pfoot {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         margin-top: 17px;
+         padding-top: 13px;
+         border-top: 1px solid var(--line)
+      }
+
+      .pfoot span {
+         font-size: 8px;
+         letter-spacing: .14em;
+         color: var(--muted)
+      }
+
+      .choose {
+         background: transparent;
+         border: 1px solid var(--deep);
+         padding: 9px 12px;
+         font-size: 8px;
+         letter-spacing: .12em;
+         text-transform: uppercase
+      }
+
+      .product.selected .choose {
+         background: var(--deep);
+         color: white
+      }
+
+      .studio {
+         background: #eae1d5
+      }
+
+      .studiohead {
+         text-align: center;
+         margin-bottom: 40px
+      }
+
+      .studiohead h2 {
+         font: clamp(37px, 4.5vw, 60px) var(--serif);
+         font-weight: 400;
+         margin: 12px 0
+      }
+
+      .studiohead p {
+         font-size: 11px;
+         color: var(--muted);
+         line-height: 1.8
+      }
+
+      .builder {
+         display: grid;
+         grid-template-columns: minmax(0, 1fr) 390px;
+         gap: 24px;
+         max-width: 1320px;
+         margin: auto;
+         align-items: start
+      }
+
+      .panel {
+         background: var(--white);
+         border: 1px solid var(--line);
+         padding: 30px
+      }
+
+      .progress {
+         display: flex;
+         gap: 6px;
+         margin-bottom: 28px
+      }
+
+      .progress span {
+         height: 3px;
+         background: #e7ded2;
+         flex: 1
+      }
+
+      .progress span.on {
+         background: var(--gold)
+      }
+
+      .steps {
+         display: flex;
+         gap: 20px;
+         border-bottom: 1px solid var(--line);
+         padding-bottom: 15px;
+         margin-bottom: 27px;
+         overflow: auto
+      }
+
+      .stepnav {
+         white-space: nowrap;
+         background: none;
+         border: 0;
+         padding: 0;
+         color: #9b9084;
+         font-size: 9px;
+         letter-spacing: .12em;
+         text-transform: uppercase
+      }
+
+      .stepnav.active {
+         color: var(--deep);
+         font-weight: 700
+      }
+
+      .stepnav b {
+         display: inline-grid;
+         place-items: center;
+         border: 1px solid var(--line);
+         width: 23px;
+         height: 23px;
+         border-radius: 50%;
+         margin-right: 6px;
+         font-weight: 500
+      }
+
+      .stepnav.active b {
+         background: var(--deep);
+         color: white;
+         border-color: var(--deep)
+      }
+
+      .step {
+         display: none
+      }
+
+      .step.active {
+         display: block;
+         animation: appear .3s
+      }
+
+      @keyframes appear {
+         from {
+            opacity: 0;
+            transform: translateY(8px)
+         }
+
+         to {
+            opacity: 1;
+            transform: none
+         }
+      }
+
+      .step h3 {
+         font: 27px var(--serif);
+         font-weight: 400;
+         margin: 0 0 7px
+      }
+
+      .hint {
+         font-size: 10px;
+         color: var(--muted);
+         margin: 0 0 24px;
+         line-height: 1.7
+      }
+
+      .label {
+         display: block;
+         font-size: 9px;
+         letter-spacing: .14em;
+         text-transform: uppercase;
+         font-weight: 700;
+         margin: 21px 0 10px
+      }
+
+      .swatches {
+         display: grid;
+         grid-template-columns: repeat(4, 1fr);
+         gap: 9px
+      }
+
+      .swatch {
+         border: 1px solid var(--line);
+         background: white;
+         padding: 7px;
+         text-align: left
+      }
+
+      .swatch i {
+         display: block;
+         height: 37px;
+         margin-bottom: 7px
+      }
+
+      .swatch span {
+         font-size: 9px
+      }
+
+      .swatch.active {
+         outline: 1px solid var(--gold);
+         border-color: var(--gold)
+      }
+
+      .chips {
+         display: flex;
+         gap: 8px;
+         flex-wrap: wrap
+      }
+
+      .chip {
+         border: 1px solid var(--line);
+         background: white;
+         padding: 10px 13px;
+         font-size: 10px;
+         color: var(--ink)
+      }
+
+      .chip.active {
+         background: var(--deep);
+         color: white;
+         border-color: var(--deep)
+      }
+
+      .sizes {
+         display: grid;
+         grid-template-columns: repeat(7, 1fr);
+         gap: 6px
+      }
+
+      .sizes .chip {
+         padding: 12px 0
+      }
+
+      .fieldgrid {
+         display: grid;
+         grid-template-columns: repeat(2, 1fr);
+         gap: 12px
+      }
+
+      .field {
+         width: 100%;
+         border: 1px solid var(--line);
+         background: #fffefa;
+         padding: 13px;
+         font-size: 11px;
+         outline: none
+      }
+
+      .field:focus {
+         border-color: var(--gold)
+      }
+
+      .measuregrid {
+         display: grid;
+         grid-template-columns: repeat(3, 1fr);
+         gap: 12px
+      }
+
+      .measuregrid label {
+         font-size: 9px;
+         color: var(--muted)
+      }
+
+      .measuregrid input {
+         margin-top: 6px
+      }
+
+      .toggleline {
+         display: flex;
+         gap: 9px;
+         align-items: center;
+         font-size: 10px;
+         margin-top: 17px
+      }
+
+      .stepfoot {
+         display: flex;
+         justify-content: space-between;
+         border-top: 1px solid var(--line);
+         padding-top: 20px;
+         margin-top: 30px
+      }
+
+      .previewbox {
+         position: sticky;
+         top: 100px;
+         background: #d9cbbb;
+         border: 1px solid #d0c1b0;
+         box-shadow: var(--shadow)
+      }
+
+      .previewtop {
+         padding: 20px 20px 0;
+         display: flex;
+         justify-content: space-between;
+         font-size: 8px;
+         letter-spacing: .16em;
+         text-transform: uppercase;
+         color: var(--brown)
+      }
+
+      .previewcanvas {
+         height: 430px;
+         display: grid;
+         place-items: center;
+         position: relative
+      }
+
+      .previewcanvas svg {
+         height: 95%;
+         width: 90%;
+         filter: drop-shadow(0 15px 13px #3b2a1e22)
+      }
+
+      .previewtag {
+         position: absolute;
+         bottom: 15px;
+         left: 18px;
+         background: #f7f3ec;
+         padding: 8px 11px;
+         font-size: 8px;
+         letter-spacing: .12em
+      }
+
+      .previewdetails {
+         background: var(--white);
+         padding: 18px 20px
+      }
+
+      .previewdetails h4 {
+         font: 20px var(--serif);
+         font-weight: 400;
+         margin: 0 0 8px
+      }
+
+      .previewdetails p {
+         font-size: 9px;
+         color: var(--muted);
+         line-height: 1.8;
+         margin: 0
+      }
+
+      .summaryline {
+         border-top: 1px solid var(--line);
+         margin-top: 14px;
+         padding-top: 12px;
+         display: flex;
+         justify-content: space-between;
+         font-size: 9px
+      }
+
+      .trust {
+         display: grid;
+         grid-template-columns: repeat(3, 1fr);
+         background: var(--deep);
+         color: #f5eee4
+      }
+
+      .trust article {
+         text-align: center;
+         padding: 34px 18px;
+         border-right: 1px solid #ffffff20
+      }
+
+      .trust strong {
+         display: block;
+         font: 20px var(--serif);
+         font-weight: 400;
+         margin-bottom: 8px
+      }
+
+      .trust span {
+         font-size: 8px;
+         letter-spacing: .16em;
+         color: #d0bfa9
+      }
+
+      .faq {
+         max-width: 900px;
+         margin: auto
+      }
+
+      .faq details {
+         border-bottom: 1px solid var(--line);
+         padding: 18px 0
+      }
+
+      .faq summary {
+         cursor: pointer;
+         list-style: none;
+         font: 17px var(--serif)
+      }
+
+      .faq summary:after {
+         content: '+';
+         float: right;
+         color: var(--gold)
+      }
+
+      .faq details[open] summary:after {
+         content: '−'
+      }
+
+      .faq details p {
+         font-size: 11px;
+         color: var(--muted);
+         line-height: 1.8;
+         max-width: 700px
+      }
+
+      .footer {
+         background: #2d211b;
+         color: #f5eee4;
+         padding: 60px 6vw 25px
+      }
+
+      .footgrid {
+         display: grid;
+         grid-template-columns: 2fr 1fr 1fr;
+         gap: 35px;
+         max-width: 1300px;
+         margin: auto
+      }
+
+      .footer p,
+      .footer a {
+         font-size: 10px;
+         color: #cbbcae;
+         line-height: 1.9
+      }
+
+      .footer a {
+         display: block;
+         margin: 8px 0
+      }
+
+      .footer h4 {
+         font: 18px var(--serif);
+         font-weight: 400
+      }
+
+      .copyright {
+         max-width: 1300px;
+         margin: 35px auto 0;
+         padding-top: 18px;
+         border-top: 1px solid #ffffff24;
+         display: flex;
+         justify-content: space-between;
+         font-size: 8px;
+         letter-spacing: .14em;
+         color: #cbbcae
+      }
+
+      .toast {
+         position: fixed;
+         bottom: 22px;
+         left: 50%;
+         transform: translate(-50%, 20px);
+         background: var(--deep);
+         color: white;
+         padding: 13px 20px;
+         font-size: 10px;
+         opacity: 0;
+         pointer-events: none;
+         transition: .25s;
+         z-index: 99
+      }
+
+      .toast.show {
+         opacity: 1;
+         transform: translate(-50%, 0)
+      }
+
+      .mobilemenu {
+         display: none
+      }
+
+      @media(max-width:1000px) {
+         .navlinks {
+            display: none
+         }
+
+         .builder {
+            grid-template-columns: 1fr
+         }
+
+         .previewbox {
+            position: relative;
+            top: auto;
+            grid-row: 1
+         }
+
+         .previewcanvas {
+            height: 330px
+         }
+
+         .products {
+            grid-template-columns: repeat(2, 1fr)
+         }
+
+         .pimage {
+            height: 300px
+         }
+      }
+
+      @media(max-width:600px) {
+         .nav {
+            height: 68px;
+            padding: 0 4vw
+         }
+
+         .logo {
+            font-size: 21px
+         }
+
+         .navtools .hide-sm {
+            display: none
+         }
+
+         .hero {
+            grid-template-columns: 1fr
+         }
+
+         .hero-copy {
+            padding: 65px 7vw
+         }
+
+         .hero-image {
+            min-height: 430px
+         }
+
+         .hero-meta {
+            gap: 22px;
+            margin-top: 35px
+         }
+
+         .wrap {
+            padding: 65px 5vw
+         }
+
+         .sectionhead {
+            display: block
+         }
+
+         .sectionhead p {
+            margin-top: 12px
+         }
+
+         .products {
+            gap: 9px
+         }
+
+         .pimage {
+            height: 220px
+         }
+
+         .pinfo {
+            padding: 11px
+         }
+
+         .pinfo h3 {
+            font-size: 16px
+         }
+
+         .pinfo p {
+            font-size: 9px
+         }
+
+         .panel {
+            padding: 20px 15px
+         }
+
+         .swatches {
+            grid-template-columns: repeat(2, 1fr)
+         }
+
+         .sizes {
+            grid-template-columns: repeat(4, 1fr)
+         }
+
+         .measuregrid {
+            grid-template-columns: repeat(2, 1fr)
+         }
+
+         .previewcanvas {
+            height: 300px
+         }
+
+         .trust {
+            grid-template-columns: 1fr
+         }
+
+         .trust article {
+            border-right: 0;
+            border-bottom: 1px solid #ffffff20
+         }
+
+         .footgrid {
+            grid-template-columns: 1fr
+         }
+
+         .copyright {
+            display: block;
+            line-height: 2.2
+         }
+      }
+
+      /* NOWAZA identity refresh — colours sampled from the supplied logo */
+      :root {
+         --ink: #203A33;
+         --deep: #173D35;
+         --brown: #26554A;
+         --paper: #F8F8F4;
+         --cream: #EAF0EB;
+         --sand: #DCE7DF;
+         --gold: #D2B88A;
+         --gold2: #E2CCA4;
+         --muted: #687C73;
+         --line: #D7E1DA;
+         --white: #FFFEFA;
+         --shadow: 0 20px 60px rgba(23, 61, 53, .11)
+      }
+
+      body {
+         background: var(--paper);
+         color: var(--ink)
+      }
+
+      .announcement {
+         background: #173D35;
+         color: #F8F8F4
+      }
+
+      .header {
+         background: rgba(248, 248, 244, .95);
+         border-bottom: 1px solid #D7E1DA
+      }
+
+      .brandmark {
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         flex: 0 0 auto;
+         line-height: 0
+      }
+
+      .brandmark img {
+         display: block;
+         width: 78px;
+         height: 74px;
+         object-fit: contain
+      }
+
+      .footer-brand {
+         justify-content: flex-start;
+         margin-bottom: 18px
+      }
+
+      .footer-brand img {
+         width: 112px;
+         height: 108px
+      }
+
+      .navlinks a {
+         color: #31594E;
+         transition: color .2s
+      }
+
+      .navlinks a:hover {
+         color: #A98A5D
+      }
+
+      .navtools button:not(.goldbtn) {
+         color: #26554A
+      }
+
+      .goldbtn {
+         background: #D2B88A;
+         border-color: #D2B88A;
+         color: #173D35
+      }
+
+      .goldbtn:hover {
+         background: #E2CCA4;
+         border-color: #E2CCA4;
+         color: #173D35
+      }
+
+      .darkbtn {
+         background: #173D35;
+         border-color: #173D35;
+         color: #fff
+      }
+
+      .darkbtn:hover {
+         background: #26554A;
+         border-color: #26554A;
+         color: #fff
+      }
+
+      .hero {
+         background: #EAF0EB
+      }
+
+      .hero h1 i {
+         color: #26554A
+      }
+
+      .eyebrow {
+         color: #9A7848
+      }
+
+      .textlink {
+         border-color: #D2B88A;
+         color: #26554A
+      }
+
+      .hero-image {
+         background: #DCE7DF
+      }
+
+      .hero-image:before {
+         border-color: rgba(38, 85, 74, .24)
+      }
+
+      .hero-caption {
+         background: #F8F8F4;
+         color: #173D35
+      }
+
+      .marquee {
+         color: #26554A;
+         border-color: #D7E1DA;
+         background: #F8F8F4
+      }
+
+      .sectionhead h2,
+      .studiohead h2,
+      .step h3,
+      .pinfo h3,
+      .faq summary {
+         color: #203A33
+      }
+
+      .filter.active {
+         background: #173D35;
+         border-color: #173D35;
+         color: #fff
+      }
+
+      .search,
+      .field {
+         background: #fffefa;
+         border-color: #D7E1DA;
+         color: #203A33
+      }
+
+      .product {
+         background: #fffefa;
+         border-color: #D7E1DA
+      }
+
+      .product.selected {
+         outline-color: #D2B88A;
+         border-color: #D2B88A
+      }
+
+      .pimage {
+         background: #EAF0EB
+      }
+
+      .code {
+         background: #173D35
+      }
+
+      .heart {
+         color: #26554A
+      }
+
+      .choose {
+         border-color: #26554A;
+         color: #26554A
+      }
+
+      .product.selected .choose {
+         background: #173D35;
+         border-color: #173D35;
+         color: #fff
+      }
+
+      .studio {
+         background: #EAF0EB
+      }
+
+      .panel,
+      .previewdetails {
+         background: #fffefa;
+         border-color: #D7E1DA
+      }
+
+      .progress span {
+         background: #DCE7DF
+      }
+
+      .progress span.on {
+         background: #D2B88A
+      }
+
+      .stepnav.active {
+         color: #173D35
+      }
+
+      .stepnav.active b {
+         background: #173D35;
+         color: #fff;
+         border-color: #173D35
+      }
+
+      .swatch.active {
+         outline-color: #D2B88A;
+         border-color: #D2B88A
+      }
+
+      .chip.active {
+         background: #173D35;
+         border-color: #173D35;
+         color: #fff
+      }
+
+      .field:focus {
+         border-color: #9A7848;
+         box-shadow: 0 0 0 3px rgba(210, 184, 138, .16)
+      }
+
+      .previewbox {
+         background: #DCE7DF;
+         border-color: #C7D8CD
+      }
+
+      .previewtop {
+         color: #26554A
+      }
+
+      .previewtag {
+         background: #F8F8F4;
+         color: #173D35
+      }
+
+      .trust {
+         background: #173D35;
+         color: #F8F8F4
+      }
+
+      .trust span {
+         color: #D2B88A
+      }
+
+      .faq details {
+         border-color: #D7E1DA
+      }
+
+      .faq summary:after {
+         color: #A98A5D
+      }
+
+      .footer {
+         background: #173D35;
+         color: #F8F8F4
+      }
+
+      .footer p,
+      .footer a {
+         color: #D2DED6
+      }
+
+      .footer h4 {
+         color: #E2CCA4
+      }
+
+      .copyright {
+         border-color: rgba(226, 237, 229, .2);
+         color: #D2DED6
+      }
+
+      .toast {
+         background: #173D35;
+         color: #fff
+      }
+
+      @media(max-width:600px) {
+         .brandmark img {
+            width: 65px;
+            height: 62px
+         }
+
+         .footer-brand img {
+            width: 100px;
+            height: 96px
+         }
+      }
+
+
+      /* =========================================================
+   NOWAZA MODERN FASHION REDESIGN — editorial emerald edition
+   ========================================================= */
+      :root {
+         --ink: #173c35;
+         --deep: #123d35;
+         --brown: #28584d;
+         --paper: #f7f8f3;
+         --cream: #edf1e9;
+         --sand: #d8c49a;
+         --gold: #c7aa72;
+         --gold2: #e2d0a8;
+         --muted: #687a71;
+         --line: #dce4dc;
+         --white: #fffefa;
+         --serif: 'Marcellus', serif;
+         --sans: 'Roboto', sans-serif;
+         --shadow: 0 22px 60px rgba(18, 61, 53, .12)
+      }
+
+      html {
+         scroll-padding-top: 100px
+      }
+
+      body {
+         background: var(--paper);
+         color: var(--ink);
+         font-family: var(--sans);
+         letter-spacing: .005em
+      }
+
+      .announcement {
+         background: var(--deep);
+         color: #f5f1e7;
+         padding: 11px 15px;
+         font-size: 9px;
+         letter-spacing: .25em
+      }
+
+      .header {
+         background: rgba(248, 250, 246, .94);
+         border-bottom: 1px solid #dce5dd;
+         box-shadow: 0 8px 28px rgba(18, 61, 53, .045)
+      }
+
+      .nav {
+         height: 88px;
+         max-width: 1540px;
+         padding: 0 4.5vw
+      }
+
+      .brandmark img {
+         width: 94px;
+         height: 78px;
+         object-fit: contain;
+         display: block
+      }
+
+      .navlinks {
+         gap: clamp(14px, 2.1vw, 32px);
+         font-size: 9px;
+         letter-spacing: .17em;
+         color: #35584e
+      }
+
+      .navlinks a {
+         position: relative;
+         padding: 10px 0
+      }
+
+      .navlinks a:after {
+         content: '';
+         position: absolute;
+         left: 0;
+         bottom: 2px;
+         width: 0;
+         height: 1px;
+         background: var(--gold);
+         transition: width .25s
+      }
+
+      .navlinks a:hover:after {
+         width: 100%
+      }
+
+      .navtools {
+         gap: 18px
+      }
+
+      .goldbtn,
+      .darkbtn {
+         border-radius: 2px;
+         padding: 16px 23px;
+         font-weight: 600;
+         letter-spacing: .16em;
+         transition: transform .25s, background .25s, box-shadow .25s
+      }
+
+      .goldbtn {
+         background: var(--deep);
+         border-color: var(--deep);
+         color: #fff
+      }
+
+      .goldbtn:hover {
+         background: #24594d;
+         border-color: #24594d;
+         color: #fff;
+         transform: translateY(-2px);
+         box-shadow: 0 10px 24px #123d3526
+      }
+
+      .darkbtn {
+         background: var(--sand);
+         border-color: var(--sand);
+         color: var(--deep)
+      }
+
+      .darkbtn:hover {
+         background: var(--gold2);
+         border-color: var(--gold2);
+         color: var(--deep);
+         transform: translateY(-2px)
+      }
+
+      .hero {
+         grid-template-columns: .92fr 1.08fr;
+         min-height: 700px;
+         background: var(--deep);
+         position: relative
+      }
+
+      .hero-copy {
+         padding: 100px 6vw 90px 9vw;
+         background: linear-gradient(135deg, #123d35 0%, #1d5145 100%);
+         color: #f8f8f2;
+         position: relative;
+         z-index: 1
+      }
+
+      .hero-copy:after {
+         content: 'N';
+         position: absolute;
+         right: -20px;
+         bottom: -115px;
+         font: 360px/.9 var(--serif);
+         color: rgba(230, 213, 174, .055);
+         pointer-events: none
+      }
+
+      .eyebrow {
+         color: #cdb783;
+         font-size: 9px;
+         letter-spacing: .3em
+      }
+
+      .hero h1 {
+         font: clamp(54px, 6.5vw, 98px)/1.02 var(--serif);
+         letter-spacing: -.035em;
+         margin: 24px 0 22px;
+         max-width: 600px;
+         color: #fff
+      }
+
+      .hero h1 i {
+         color: #dfc99a;
+         font-style: italic
+      }
+
+      .hero p {
+         color: #d4e0d8;
+         font-size: 13px;
+         line-height: 2;
+         max-width: 420px
+      }
+
+      .hero-actions {
+         margin-top: 32px;
+         gap: 20px
+      }
+
+      .hero-actions .darkbtn {
+         background: var(--sand);
+         color: var(--deep)
+      }
+
+      .hero .textlink {
+         color: #f4eee0;
+         border-color: #cdb783
+      }
+
+      .hero-meta {
+         margin-top: 68px;
+         gap: clamp(18px, 3.5vw, 52px);
+         position: relative;
+         z-index: 2
+      }
+
+      .hero-meta strong {
+         font-size: 29px;
+         color: #e2d0a8
+      }
+
+      .hero-meta span {
+         color: #c6d3cb;
+         letter-spacing: .16em
+      }
+
+      .hero-image {
+         min-height: 700px;
+         background: #dfe7dc
+      }
+
+      .hero-image:before {
+         inset: 22px;
+         border: 1px solid rgba(255, 255, 255, .65);
+         z-index: 1;
+         pointer-events: none
+      }
+
+      .hero-image img {
+         mix-blend-mode: normal;
+         opacity: 1;
+         object-fit: cover;
+         object-position: center 20%;
+         filter: saturate(.82)
+      }
+
+      .hero-caption {
+         right: 44px;
+         bottom: 42px;
+         background: #f8f8f2;
+         color: var(--deep);
+         padding: 20px 25px;
+         border-left: 3px solid var(--gold);
+         font-size: 19px
+      }
+
+      .hero-caption small {
+         color: #7b897f
+      }
+
+      .marquee {
+         background: #e9eee7;
+         border-color: #d9e2d9;
+         color: #28584d;
+         padding: 20px 10px;
+         font-size: 12px;
+         letter-spacing: .24em
+      }
+
+      .wrap {
+         max-width: 1540px;
+         padding: 110px 5vw
+      }
+
+      .sectionhead {
+         margin-bottom: 42px
+      }
+
+      .sectionhead h2,
+      .studiohead h2 {
+         font-size: clamp(39px, 4.7vw, 66px);
+         letter-spacing: -.025em;
+         color: var(--deep)
+      }
+
+      .sectionhead p,
+      .studiohead p {
+         font-size: 12px;
+         color: #718078;
+         line-height: 1.9
+      }
+
+      .toolbar {
+         margin-bottom: 28px
+      }
+
+      .filter {
+         border-radius: 30px;
+         padding: 11px 18px;
+         border-color: #d5dfd6;
+         color: #486459;
+         transition: .2s
+      }
+
+      .filter:hover {
+         border-color: var(--deep)
+      }
+
+      .filter.active {
+         background: var(--deep);
+         border-color: var(--deep);
+         color: #fff
+      }
+
+      .search {
+         border-radius: 2px;
+         background: #fff;
+         border-color: #d5dfd6;
+         padding: 14px 17px;
+         width: 250px
+      }
+
+      .products {
+         grid-template-columns: repeat(4, minmax(0, 1fr));
+         gap: 22px
+      }
+
+      .product {
+         border: 0;
+         background: #fff;
+         box-shadow: 0 4px 22px rgba(23, 60, 53, .055);
+         overflow: hidden
+      }
+
+      .product:hover {
+         transform: translateY(-7px);
+         box-shadow: var(--shadow)
+      }
+
+      .product.selected {
+         outline: 1px solid var(--gold);
+         outline-offset: 2px
+      }
+
+      .pimage {
+         height: clamp(260px, 31vw, 430px);
+         background: #e7ece5
+      }
+
+      .pimage img {
+         object-fit: contain;
+         padding: 13px;
+         mix-blend-mode: multiply
+      }
+
+      .code {
+         top: 17px;
+         left: 17px;
+         background: var(--deep);
+         color: #f4e8c9;
+         padding: 8px 12px;
+         letter-spacing: .18em
+      }
+
+      .heart {
+         right: 16px;
+         top: 16px;
+         background: #fff;
+         color: var(--deep);
+         box-shadow: 0 4px 14px #102f2515
+      }
+
+      .pinfo {
+         padding: 20px 20px 18px
+      }
+
+      .pinfo h3 {
+         font-size: 22px;
+         color: var(--deep);
+         margin-bottom: 9px
+      }
+
+      .pinfo p {
+         font-size: 11px;
+         line-height: 1.8;
+         color: #748178;
+         min-height: 40px
+      }
+
+      .pfoot {
+         border-color: #e6ebe5;
+         margin-top: 18px
+      }
+
+      .pfoot span {
+         letter-spacing: .16em;
+         color: #9a895f
+      }
+
+      .choose {
+         border-radius: 2px;
+         border-color: #315b4f;
+         color: #244e43;
+         padding: 10px 13px;
+         transition: .2s
+      }
+
+      .choose:hover,
+      .product.selected .choose {
+         background: var(--deep);
+         color: #fff;
+         border-color: var(--deep)
+      }
+
+      .studio {
+         background: #e9efe8;
+         padding: 90px 5vw 105px;
+         position: relative;
+         overflow: hidden
+      }
+
+      .studio:before {
+         content: '';
+         position: absolute;
+         left: -160px;
+         top: 120px;
+         width: 380px;
+         height: 380px;
+         border: 1px solid #c7d5c8;
+         border-radius: 50%;
+         box-shadow: 0 0 0 24px #e9efe8, 0 0 0 25px #d8e3d9;
+         opacity: .7
+      }
+
+      .studiohead {
+         position: relative;
+         z-index: 1;
+         margin-bottom: 48px
+      }
+
+      .studiohead h2 {
+         margin: 16px 0;
+         color: var(--deep)
+      }
+
+      .builder {
+         position: relative;
+         z-index: 1;
+         max-width: 1380px;
+         grid-template-columns: minmax(0, 1fr) 410px;
+         gap: 28px
+      }
+
+      .panel {
+         border: 1px solid #dce5dc;
+         padding: clamp(22px, 3vw, 42px);
+         box-shadow: 0 12px 38px rgba(18, 61, 53, .055)
+      }
+
+      .progress span {
+         height: 4px;
+         background: #e4eae3
+      }
+
+      .progress span.on {
+         background: var(--gold)
+      }
+
+      .steps {
+         gap: clamp(10px, 1.5vw, 24px);
+         border-color: #e1e8e0
+      }
+
+      .stepnav {
+         font-size: 9px;
+         color: #8a9890
+      }
+
+      .stepnav.active {
+         color: var(--deep)
+      }
+
+      .stepnav b {
+         border-color: #d9e2d9
+      }
+
+      .stepnav.active b {
+         background: var(--deep);
+         border-color: var(--deep);
+         color: #fff
+      }
+
+      .step h3 {
+         font-size: 30px;
+         color: var(--deep)
+      }
+
+      .hint {
+         font-size: 11px;
+         color: #78877e;
+         line-height: 1.8
+      }
+
+      .label {
+         color: #385b50;
+         font-size: 9px;
+         letter-spacing: .16em
+      }
+
+      .swatch {
+         border: 1px solid #e0e6df;
+         padding: 8px;
+         background: #fff
+      }
+
+      .swatch i {
+         height: 43px
+      }
+
+      .swatch span {
+         color: #50675d
+      }
+
+      .swatch.active {
+         outline: 1px solid var(--gold);
+         border-color: var(--gold)
+      }
+
+      .chip {
+         border: 1px solid #dce4dc;
+         background: #fff;
+         border-radius: 2px;
+         padding: 11px 15px;
+         color: #496257;
+         transition: .2s
+      }
+
+      .chip:hover {
+         border-color: #8ba395
+      }
+
+      .chip.active {
+         background: var(--deep);
+         color: white;
+         border-color: var(--deep)
+      }
+
+      .field {
+         border: 1px solid #dce4dc;
+         border-radius: 2px;
+         background: #fff;
+         padding: 14px 15px;
+         color: #244b40
+      }
+
+      .field:focus {
+         border-color: var(--gold);
+         box-shadow: 0 0 0 3px #d8c49a26
+      }
+
+      .stepfoot {
+         border-color: #e2e9e1
+      }
+
+      .stepfoot .darkbtn {
+         background: transparent;
+         border-color: #315b4f;
+         color: #315b4f
+      }
+
+      .previewbox {
+         top: 108px;
+         border: 0;
+         background: #dce6dc;
+         box-shadow: 0 18px 48px rgba(18, 61, 53, .13)
+      }
+
+      .previewtop {
+         color: #3d6558;
+         padding: 22px 22px 0
+      }
+
+      .previewcanvas {
+         height: 460px
+      }
+
+      .previewcanvas svg {
+         filter: drop-shadow(0 16px 13px #173c3525)
+      }
+
+      .previewtag {
+         background: #f8f8f2;
+         color: #31594e;
+         letter-spacing: .15em
+      }
+
+      .previewdetails {
+         padding: 22px;
+         background: #fffefa
+      }
+
+      .previewdetails h4 {
+         font-size: 23px;
+         color: var(--deep)
+      }
+
+      .previewdetails p {
+         color: #77857c;
+         line-height: 1.9
+      }
+
+      .summaryline {
+         border-color: #e7ece6;
+         color: #476257
+      }
+
+      .trust {
+         background: var(--deep);
+         grid-template-columns: repeat(3, 1fr)
+      }
+
+      .trust article {
+         padding: 43px 20px;
+         border-color: #ffffff1c
+      }
+
+      .trust strong {
+         font-size: 23px;
+         color: #f8f7f0
+      }
+
+      .trust span {
+         color: #d5c49d;
+         letter-spacing: .18em
+      }
+
+      .faq details {
+         border-color: #dce5dc;
+         padding: 20px 0
+      }
+
+      .faq summary {
+         color: var(--deep);
+         font-family: var(--serif);
+         font-size: 18px
+      }
+
+      .faq details p {
+         color: #718078;
+         font-size: 12px;
+         line-height: 1.9
+      }
+
+      .footer {
+         background: #102f29;
+         color: #f6f7f0;
+         padding: 75px 5vw 24px
+      }
+
+      .footer p,
+      .footer a {
+         color: #c9d8ce
+      }
+
+      .footer h4 {
+         color: #dfc99a;
+         letter-spacing: .15em;
+         text-transform: uppercase;
+         font-size: 10px
+      }
+
+      .footer .brandmark img {
+         width: 125px;
+         height: 105px;
+         object-fit: contain
+      }
+
+      .copyright {
+         border-color: #ffffff25;
+         color: #c5d3ca
+      }
+
+      .toast {
+         background: #173f36;
+         color: #fff
+      }
+
+      @media(max-width:1050px) {
+         .hero {
+            grid-template-columns: 1fr 1fr
+         }
+
+         .hero-copy {
+            padding: 75px 5vw
+         }
+
+         .products {
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+         }
+
+         .builder {
+            grid-template-columns: minmax(0, 1fr) 340px
+         }
+
+         .previewcanvas {
+            height: 390px
+         }
+      }
+
+      @media(max-width:760px) {
+         .nav {
+            height: 72px;
+            padding: 0 4vw
+         }
+
+         .brandmark img {
+            width: 74px;
+            height: 65px
+         }
+
+         .navlinks {
+            display: none
+         }
+
+         .navtools .hide-sm {
+            display: none
+         }
+
+         .navtools .goldbtn {
+            padding: 13px 12px;
+            font-size: 8px
+         }
+
+         .hero {
+            grid-template-columns: 1fr
+         }
+
+         .hero-copy {
+            padding: 70px 7vw 58px
+         }
+
+         .hero h1 {
+            font-size: clamp(53px, 13vw, 78px)
+         }
+
+         .hero-meta {
+            margin-top: 42px
+         }
+
+         .hero-image {
+            min-height: 480px;
+            height: 70vw;
+            max-height: 620px
+         }
+
+         .hero-caption {
+            right: 20px;
+            bottom: 20px
+         }
+
+         .wrap {
+            padding: 75px 5vw
+         }
+
+         .sectionhead {
+            display: block
+         }
+
+         .sectionhead p {
+            margin-top: 14px
+         }
+
+         .toolbar {
+            align-items: stretch
+         }
+
+         .filters {
+            width: 100%
+         }
+
+         .filter {
+            padding: 10px 13px
+         }
+
+         .search {
+            width: 100%
+         }
+
+         .products {
+            gap: 12px
+         }
+
+         .pimage {
+            height: clamp(210px, 62vw, 340px)
+         }
+
+         .pinfo {
+            padding: 14px
+         }
+
+         .pinfo h3 {
+            font-size: 17px
+         }
+
+         .pinfo p {
+            font-size: 10px
+         }
+
+         .pfoot {
+            display: block
+         }
+
+         .pfoot span {
+            display: block;
+            margin-bottom: 10px
+         }
+
+         .choose {
+            width: 100%
+         }
+
+         .studio {
+            padding: 72px 4vw
+         }
+
+         .builder {
+            grid-template-columns: 1fr
+         }
+
+         .previewbox {
+            position: relative;
+            top: auto;
+            order: -1
+         }
+
+         .previewcanvas {
+            height: 340px
+         }
+
+         .panel {
+            padding: 22px 17px
+         }
+
+         .steps {
+            gap: 14px
+         }
+
+         .stepnav {
+            font-size: 8px
+         }
+
+         .stepnav b {
+            width: 21px;
+            height: 21px
+         }
+
+         .measuregrid {
+            grid-template-columns: repeat(2, 1fr)
+         }
+
+         .trust {
+            grid-template-columns: 1fr
+         }
+
+         .trust article {
+            border-right: 0;
+            border-bottom: 1px solid #ffffff20;
+            padding: 27px
+         }
+
+         .footgrid {
+            gap: 30px
+         }
+      }
+
+      @media(max-width:390px) {
+         .products {
+            grid-template-columns: 1fr
+         }
+
+         .pimage {
+            height: 390px
+         }
+
+         .hero-meta {
+            gap: 16px
+         }
+
+         .hero-meta strong {
+            font-size: 24px
+         }
+
+         .sizes {
+            gap: 4px
+         }
+
+         .sizes .chip {
+            font-size: 9px
+         }
+      }
+   </style>
+</head>
+
+<body>
+   <div class="announcement">A considered fit. A personal finish. Made the NOWAZA way.</div>
+   <header class="header">
+      <nav class="nav"><a class="brandmark" href="#top" aria-label="NOWAZA Boutique home"><img
+               src="assets/nowaza-logo.webp" alt="NOWAZA Boutique"></a>
+         <div class="navlinks"><a href="#collection">Collections</a><a href="#atelier">Bespoke Atelier</a><a
+               href="#experience">Our Promise</a><a href="#faq">FAQ</a></div>
+         <div class="navtools"><button class="hide-sm"
+               onclick="document.querySelector('#collection').scrollIntoView()">Explore</button><button class="goldbtn"
+               onclick="document.querySelector('#atelier').scrollIntoView()">Create your abaya ↗</button></div>
+      </nav>
+   </header>
+   <main id="top">
+      <section class="hero">
+         <div class="hero-copy"><span class="eyebrow">The NOWAZA Bespoke Experience</span>
+            <h1>Elegance,<br><i>made yours.</i></h1>
+            <p>Begin with a silhouette. Make it personal with considered fabrics, thoughtful details and a fit created
+               around you. Your abaya, your expression.</p>
+            <div class="hero-actions"><button class="darkbtn"
+                  onclick="document.querySelector('#collection').scrollIntoView()">Discover the collection ↗</button><a
+                  class="textlink" href="#atelier">Enter the atelier</a></div>
+            <div class="hero-meta">
+               <div><strong>08</strong><span>Signature silhouettes</span></div>
+               <div><strong>08</strong><span>Curated colours</span></div>
+               <div><strong>01</strong><span>Made personal</span></div>
+            </div>
+         </div>
+         <div class="hero-image"><img src="assets/rack.png" alt="NOWAZA signature abaya illustration">
+            <div class="hero-caption"><small>THE ART OF PERSONAL STYLE</small>Designed around you.</div>
+         </div>
+      </section>
+      <div class="marquee">THE SIGNATURE COLLECTION　✦　PERSONALISED DETAILS　✦　A FIT THAT FEELS LIKE YOU　✦</div>
+      <section class="wrap" id="collection">
+         <div class="sectionhead">
+            <div><span class="eyebrow">01 / Find your silhouette</span>
+               <h2>The signature edit</h2>
+            </div>
+            <p>Explore the NOWAZA design language. Choose one signature silhouette and build your own interpretation in
+               the bespoke studio.</p>
+         </div>
+         <div class="toolbar">
+            <div class="filters"><button class="filter active" data-filter="all">All designs</button><button
+                  class="filter" data-filter="everyday">Everyday</button><button class="filter"
+                  data-filter="occasion">Occasion</button><button class="filter"
+                  data-filter="layering">Layering</button><button class="filter" data-filter="saved">Saved ♥</button>
+            </div><input id="search" class="search" placeholder="Search a design..." aria-label="Search designs">
+         </div>
+         <div class="products" id="products"></div>
+      </section>
+      <section class="studio" id="atelier">
+         <div class="studiohead"><span class="eyebrow">02 / Your personal atelier</span>
+            <h2>Make it unmistakably yours.</h2>
+            <p>Every choice shapes your final design. Move through the steps and see your selections update in the live
+               preview.</p>
+         </div>
+         <div class="builder">
+            <div class="panel">
+               <div class="progress" id="progress"><span
+                     class="on"></span><span></span><span></span><span></span><span></span></div>
+               <div class="steps"><button class="stepnav active" data-step="0"><b>1</b>Design</button><button
+                     class="stepnav" data-step="1"><b>2</b>Fabric & colour</button><button class="stepnav"
+                     data-step="2"><b>3</b>Fit & finish</button><button class="stepnav"
+                     data-step="3"><b>4</b>Measurements</button><button class="stepnav" data-step="4"><b>5</b>Your
+                     details</button></div>
+               <div class="step active" data-page="0">
+                  <h3>Choose your silhouette</h3>
+                  <p class="hint">Select the design that feels most like you. You can also add a second choice.</p>
+                  <label class="label">Primary design</label>
+                  <div class="chips" id="designChips"></div><label class="label">Alternative design
+                     (optional)</label><select id="second" class="field">
+                     <option value="">No second choice</option>
+                  </select><label class="label">Occasion</label>
+                  <div class="chips" id="occasion"><button class="chip active">Everyday</button><button
+                        class="chip">Work</button><button class="chip">Gathering</button><button
+                        class="chip">Wedding</button><button class="chip">Eid</button><button
+                        class="chip">Travel</button></div>
+               </div>
+               <div class="step" data-page="1">
+                  <h3>Choose your materials</h3>
+                  <p class="hint">Colour and fabric give your silhouette its character. Final availability is confirmed
+                     by our team.</p><label class="label">Colour palette</label>
+                  <div class="swatches" id="swatches"></div><label class="label">Fabric selection</label>
+                  <div class="chips" id="fabrics"></div><label class="label">Fabric preference</label>
+                  <div class="chips" id="sheen"><button class="chip active">Matte</button><button class="chip">Soft
+                        flow</button><button class="chip">Lightweight</button><button class="chip">Textured</button>
+                  </div>
+               </div>
+               <div class="step" data-page="2">
+                  <h3>Refine the details</h3>
+                  <p class="hint">Select the finishing touches that complete your look.</p><label class="label">Standard
+                     size</label>
+                  <div class="sizes" id="sizes"></div>
+                  <div class="fieldgrid">
+                     <div><label class="label">Fit preference</label><select id="fit" class="field">
+                           <option>Regular</option>
+                           <option>Relaxed</option>
+                           <option>Tailored</option>
+                           <option>Oversized</option>
+                        </select></div>
+                     <div><label class="label">Cuff style</label><select id="cuff" class="field">
+                           <option>Plain</option>
+                           <option>Pleated cuff</option>
+                           <option>Elastic cuff</option>
+                           <option>Button cuff</option>
+                        </select></div>
+                     <div><label class="label">Length</label><select id="length" class="field">
+                           <option>Standard</option>
+                           <option>Ankle length</option>
+                           <option>Custom length</option>
+                        </select></div>
+                     <div><label class="label">Front finish</label><select id="front" class="field">
+                           <option>Closed front</option>
+                           <option>Open front</option>
+                           <option>Button front</option>
+                           <option>Wrap front</option>
+                        </select></div>
+                     <div><label class="label">Pockets</label><select id="pockets" class="field">
+                           <option>Yes, both sides</option>
+                           <option>No pockets</option>
+                           <option>One side</option>
+                        </select></div>
+                     <div><label class="label">Embellishment</label><select id="embellish" class="field">
+                           <option>Minimal</option>
+                           <option>Fine embroidery</option>
+                           <option>Bead detail</option>
+                           <option>Gold accent</option>
+                        </select></div>
+                  </div><label class="label">Additional finishing</label>
+                  <div class="chips" id="extras"><button class="chip">Matching belt</button><button class="chip">Inner
+                        lining</button><button class="chip">Matching scarf</button><button class="chip">Extra sleeve
+                        detail</button></div>
+               </div>
+               <div class="step" data-page="3">
+                  <h3>Made to your measurements</h3>
+                  <p class="hint">Measurements are optional if you select a standard size. Enter all measurements in the
+                     unit you choose.</p><label class="label">Measurement unit</label>
+                  <div class="chips" id="units"><button class="chip active">cm</button><button
+                        class="chip">inches</button></div><label class="toggleline"><input type="checkbox"
+                        id="customMeasurements"> I want to provide personal measurements</label>
+                  <div id="measureArea" style="display:none;margin-top:20px">
+                     <div class="measuregrid" id="measurements"></div>
+                  </div><label class="label">Custom length (if applicable)</label><input id="customLength" class="field"
+                     placeholder="Enter preferred length">
+                  <p class="hint" style="margin-top:12px">For the best result, please use a soft measuring tape and ask
+                     someone to help you measure. Our team can guide you if needed.</p>
+               </div>
+               <div class="step" data-page="4">
+                  <h3>Let's prepare your order</h3>
+                  <p class="hint">Share your details so our team can review your selections and confirm availability,
+                     price and delivery.</p>
+                  <div class="fieldgrid">
+                     <div><label class="label">Full name *</label><input id="name" class="field"
+                           placeholder="Your name"></div>
+                     <div><label class="label">WhatsApp number *</label><input id="phone" class="field"
+                           placeholder="+971 ..."></div>
+                     <div><label class="label">Email</label><input id="email" class="field" type="email"
+                           placeholder="you@example.com"></div>
+                     <div><label class="label">City / delivery location *</label><input id="city" class="field"
+                           placeholder="City, area"></div>
+                     <div><label class="label">Quantity</label><input id="quantity" class="field" type="number" min="1"
+                           value="1"></div>
+                     <div><label class="label">Preferred delivery date</label><input id="date" class="field"
+                           type="date"></div>
+                  </div><label class="label">Special requests</label><textarea id="notes" class="field" rows="4"
+                     placeholder="Tell us about any special details, modesty preferences or occasion..."></textarea><label
+                     class="toggleline"><input type="checkbox" id="confirm"> I have reviewed my selections and confirm
+                     they are correct.</label>
+               </div>
+               <div class="stepfoot"><button class="darkbtn" id="prev"
+                     style="visibility:hidden;background:transparent;color:var(--deep)">← Back</button><button
+                     class="goldbtn" id="next">Continue to fabric →</button></div>
+            </div>
+            <aside class="previewbox">
+               <div class="previewtop"><span>Live atelier preview</span><span id="previewCode">A01 / 08</span></div>
+               <div class="previewcanvas"><svg viewBox="0 0 300 440" role="img" aria-label="Illustrative abaya preview">
+                     <path id="coat" d="M112 40 L76 62 L48 390 Q150 402 252 390 L224 62 L188 40 L174 22 L126 22 Z"
+                        fill="#76513c" stroke="#50392b" stroke-width="2" />
+                     <path d="M112 40 Q150 75 188 40 M126 22 Q150 49 174 22" fill="none" stroke="#e5d6c2"
+                        stroke-width="2" />
+                     <path id="detail" d="M150 77 L150 390 M80 145 L220 145" fill="none" stroke="#ffffff80"
+                        stroke-width="1.5" stroke-dasharray="4 7" />
+                     <path d="M80 385 Q150 396 220 385" fill="none" stroke="#d9c5a8" stroke-width="2" />
+                  </svg><span class="previewtag">ILLUSTRATIVE PREVIEW</span></div>
+               <div class="previewdetails">
+                  <h4 id="prevName">Signature Pleated</h4>
+                  <p id="prevDesc">A graceful silhouette, thoughtfully finished.</p>
+                  <div class="summaryline"><span id="prevColor">Mocha · Nida</span><b id="prevSize">Size 54</b></div>
+                  <div class="summaryline"><span id="prevFinish">Plain cuff · Standard</span><b id="prevQty">Qty 1</b>
+                  </div>
+               </div>
+            </aside>
+         </div>
+      </section>
+      <section class="trust" id="experience">
+         <article><strong>Considered materials</strong><span>FABRICS SELECTED WITH CARE</span></article>
+         <article><strong>Your details, your way</strong><span>PERSONAL FIT & FINISH</span></article>
+         <article><strong>Made personal</strong><span>THE NOWAZA EXPERIENCE</span></article>
+      </section>
+      <!-- <section class="wrap" id="faq">
+         <div class="sectionhead">
+            <div><span class="eyebrow">A little more to know</span>
+               <h2>Frequently asked</h2>
+            </div>
+            <p>Some helpful notes before you begin your bespoke order.</p>
+         </div>
+         <div class="faq">
+            <details>
+               <summary>Are the colours exactly as shown?</summary>
+               <p>Screen settings and lighting can affect how colours appear. Our team will confirm the available fabric
+                  and colour tone with you before accepting the order.</p>
+            </details>
+            <details>
+               <summary>Can I request a custom size?</summary>
+               <p>Yes. You can select a standard size or provide your own measurements in centimetres or inches.</p>
+            </details>
+            <details>
+               <summary>Can I request a design change?</summary>
+               <p>Use the special requests field to describe your preferred adjustments. Our team will review what is
+                  possible and confirm any price difference.</p>
+            </details>
+            <details>
+               <summary>When is my order confirmed?</summary>
+               <p>Submitting the WhatsApp request is an enquiry, not a confirmed purchase. NOWAZA will confirm
+                  availability, final pricing and delivery timing with you.</p>
+            </details>
+         </div>
+      </section> -->
+   </main>
+   <!-- <footer class="footer">
+      <div class="footgrid">
+         <div>
+            <div class="brandmark footer-brand"><img src="assets/nowaza-logo.webp" alt="NOWAZA Boutique"></div>
+            <p>Thoughtful modestwear, shaped around your personal style. Discover the signature collection and make it
+               your own.</p>
+         </div>
+         <div>
+            <h4>Discover</h4><a href="#collection">Signature collection</a><a href="#atelier">Bespoke atelier</a><a
+               href="#faq">Frequently asked</a>
+         </div>
+         <div>
+            <h4>Connect</h4><a href="https://nowazaboutique.com/">Official boutique</a><a
+               href="https://wa.me/971566136798">WhatsApp NOWAZA</a><a href="mailto:info@nowazaboutique.com">Email
+               enquiries</a>
+         </div>
+      </div>
+      <div class="copyright"><span>© NOWAZA LADIES & LIFESTYLE</span><span>MAR​​CELLUS + ROBOTO</span></div>
+   </footer> -->
+   <div class="toast" id="toast">Design selected</div>
+   <script>
+      const WA = '971566136798';
+      const designs = [['A01', 'Signature Pleated', 'Fine vertical pleats create a graceful, elongated line.', 'everyday', 'assets/a01.jpg'], ['A02', 'Pleat-Cuff Elegance', 'Asymmetric pleats and a refined cuff detail.', 'occasion', 'assets/a02.jpg'], ['A03', 'Butterfly Flow', 'A relaxed drape with generous, flowing sleeves.', 'everyday', 'assets/a03.jpg'], ['A04', 'Open-Front Kimono', 'An elegant layering piece with a tie-belt finish.', 'layering', 'assets/a04.jpg'], ['A05', 'Button-Down Classic', 'A clean silhouette with a button-front finish.', 'everyday', 'assets/a05.jpg'], ['A06', 'Royal Flare', 'A fluid A-line shape for elevated occasions.', 'occasion', 'assets/a06.jpg'], ['A07', 'Layered Cape', 'A cape overlay brings movement and dimension.', 'layering', 'assets/a07.jpg'], ['A08', 'Belted Wrap', 'A wrap-front silhouette with a defined waist.', 'occasion', 'assets/a08.jpg']];
+      const palette = [['Mocha', '#76513c'], ['Sand', '#cbb99e'], ['Olive', '#85866d'], ['Navy', '#293f5c'], ['Burgundy', '#702d40'], ['Charcoal', '#444247'], ['Deep Teal', '#286b6b'], ['Black', '#242321']];
+      let state = { design: 'A01', colour: 'Mocha', fabric: 'Nida', size: '54', filter: 'all', saved: [], step: 0, occasion: 'Everyday', unit: 'cm' };
+      const $ = id => document.getElementById(id); function toast(t) { $('toast').textContent = t; $('toast').classList.add('show'); setTimeout(() => $('toast').classList.remove('show'), 1700) }
+      function renderProducts() { let q = $('search').value.toLowerCase(); $('products').innerHTML = ''; designs.forEach(d => { if (state.filter === 'saved' && !state.saved.includes(d[0])) return; if (state.filter !== 'all' && state.filter !== 'saved' && d[3] !== state.filter) return; if (q && !`${d[0]} ${d[1]} ${d[2]}`.toLowerCase().includes(q)) return; let el = document.createElement('article'); el.className = 'product' + (state.design === d[0] ? ' selected' : ''); el.innerHTML = `<div class="pimage"><img src="${d[4]}" alt="${d[1]} abaya illustration"><span class="code">${d[0]}</span><button class="heart" aria-label="Save design">${state.saved.includes(d[0]) ? '♥' : '♡'}</button></div><div class="pinfo"><h3>${d[1]}</h3><p>${d[2]}</p><div class="pfoot"><span>NOWAZA SIGNATURE</span><button class="choose">${state.design === d[0] ? 'Selected' : 'Choose design'}</button></div></div>`; el.querySelector('.heart').onclick = e => { e.stopPropagation(); state.saved = state.saved.includes(d[0]) ? state.saved.filter(x => x !== d[0]) : [...state.saved, d[0]]; renderProducts() }; el.onclick = () => { state.design = d[0]; renderProducts(); renderBuilder(); updatePreview(); toast(d[0] + ' selected') }; $('products').appendChild(el) }) }
+      document.querySelectorAll('.filter').forEach(b => b.onclick = () => { document.querySelectorAll('.filter').forEach(x => x.classList.remove('active')); b.classList.add('active'); state.filter = b.dataset.filter; renderProducts() }); $('search').oninput = renderProducts;
+      function chipGroup(id, items, selected, cb) { $(id).innerHTML = ''; items.forEach(x => { let b = document.createElement('button'); b.className = 'chip' + (x === selected ? ' active' : ''); b.textContent = x; b.onclick = () => { state[id] = x; $(id).querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === b)); cb && cb(x); updatePreview() }; $(id).appendChild(b) }) }
+      function renderBuilder() { chipGroup('designChips', designs.map(d => d[0]), state.design, x => { state.design = x; updatePreview() }); $('second').innerHTML = '<option value="">No second choice</option>' + designs.filter(d => d[0] !== state.design).map(d => `<option>${d[0]} – ${d[1]}</option>`).join(''); $('swatches').innerHTML = ''; palette.forEach(([n, c]) => { let b = document.createElement('button'); b.className = 'swatch' + (state.colour === n ? ' active' : ''); b.innerHTML = `<i style="background:${c}"></i><span>${n}</span>`; b.onclick = () => { state.colour = n; $('swatches').querySelectorAll('.swatch').forEach(x => x.classList.toggle('active', x === b)); updatePreview() }; $('swatches').appendChild(b) }); chipGroup('fabrics', ['Nida', 'Crepe', 'Linen Blend', 'Chiffon Overlay'], state.fabric, x => { state.fabric = x }); chipGroup('sizes', ['50', '52', '54', '56', '58', '60', '62'], state.size, x => { state.size = x });['occasion', 'sheen', 'extras', 'units'].forEach(id => { let el = $(id); el.querySelectorAll('.chip').forEach(b => b.onclick = () => { if (id === 'units') { state.unit = b.textContent; document.querySelectorAll('.measure').forEach(i => i.placeholder = state.unit) } if (id === 'occasion') state.occasion = b.textContent; el.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x === b)); updatePreview() }) }); $('second').onchange = updatePreview }
+      const measures = ['Shoulder', 'Bust', 'Waist', 'Hip', 'Sleeve length', 'Full length', 'Cuff / wrist', 'Armhole', 'Other']; $('measurements').innerHTML = measures.map(m => `<label>${m}<input class="field measure" data-name="${m}" placeholder="${state.unit}" inputmode="decimal"></label>`).join(''); $('customMeasurements').onchange = e => $('measureArea').style.display = e.target.checked ? 'block' : 'none';
+      ['fit', 'cuff', 'length', 'front', 'pockets', 'embellish', 'second', 'quantity', 'customLength'].forEach(id => $(id).addEventListener('change', updatePreview));
+      function updatePreview() { let d = designs.find(x => x[0] === state.design); $('previewCode').textContent = state.design + ' / 08'; $('prevName').textContent = d[1]; $('prevDesc').textContent = d[2]; $('coat').setAttribute('fill', palette.find(x => x[0] === state.colour)[1]); $('prevColor').textContent = state.colour + ' · ' + state.fabric; $('prevSize').textContent = 'Size ' + state.size; $('prevFinish').textContent = $('cuff').value + ' · ' + $('length').value; $('prevQty').textContent = 'Qty ' + $('quantity').value; }
+      function showStep(n) { state.step = Math.max(0, Math.min(4, n)); document.querySelectorAll('.step').forEach((s, i) => s.classList.toggle('active', i === state.step)); document.querySelectorAll('.stepnav').forEach((s, i) => s.classList.toggle('active', i === state.step)); $('progress').querySelectorAll('span').forEach((s, i) => s.classList.toggle('on', i <= state.step)); $('prev').style.visibility = state.step === 0 ? 'hidden' : 'visible'; $('next').textContent = state.step === 4 ? 'Send order on WhatsApp ↗' : ['Continue to fabric →', 'Continue to fit →', 'Add measurements →', 'Customer details →'][state.step] }
+      document.querySelectorAll('.stepnav').forEach(b => b.onclick = () => showStep(+b.dataset.step)); $('prev').onclick = () => showStep(state.step - 1); $('next').onclick = () => { if (state.step < 4) { showStep(state.step + 1); return } sendOrder() };
+      function sendOrder() { let name = $('name').value.trim(), phone = $('phone').value.trim(), city = $('city').value.trim(); if (!name || !phone || !city || !$('confirm').checked) { toast('Please complete required details and confirmation.'); return } let d = designs.find(x => x[0] === state.design); let ms = $('customMeasurements').checked ? [...document.querySelectorAll('.measure')].map(x => `${x.dataset.name}: ${x.value || '—'} ${state.unit}`).join('\n') : 'Standard size selected'; let extras = [...$('extras').querySelectorAll('.chip.active')].map(x => x.textContent).join(', ') || 'None'; let msg = `*NOWAZA BESPOKE ORDER REQUEST*\n\n*Customer details*\nName: ${name}\nWhatsApp: ${phone}\nEmail: ${$('email').value}\nDelivery location: ${city}\n\n*Design*\n${state.design} – ${d[1]}\nSecond choice: ${$('second').value || 'None'}\nOccasion: ${state.occasion}\nColour: ${state.colour}\nFabric: ${state.fabric}\nFabric feel: ${[...$('sheen').querySelectorAll('.chip.active')].map(x => x.textContent).join('')}\nSize: ${state.size}\nFit: ${$('fit').value}\nCuff: ${$('cuff').value}\nLength: ${$('length').value}\nFront: ${$('front').value}\nPockets: ${$('pockets').value}\nEmbellishment: ${$('embellish').value}\nExtra details: ${extras}\nCustom length: ${$('customLength').value || 'Not specified'}\nMeasurements (${state.unit}):\n${ms}\n\nQuantity: ${$('quantity').value}\nPreferred date: ${$('date').value || 'Flexible'}\nSpecial requests: ${$('notes').value || 'None'}\n\nPlease confirm availability, final pricing and delivery timing.`; window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank') }
+      renderProducts(); renderBuilder(); updatePreview(); showStep(0);
+   </script>
+</body>
+
+</html>
