@@ -1316,3 +1316,70 @@ div {
         grid-template-columns: 1fr;
     }
 }
+
+
+.why-choose-section .feature {
+    padding: 10px 5px;
+}
+
+.why-choose-section .feature .icon {
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f3ee;
+    border: 1px solid #e8d9ca;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    color: #a77b55;
+    font-size: 27px;
+    transition: all 0.4s ease;
+}
+
+.why-choose-section .feature:hover .icon {
+    background: #a77b55;
+    color: #ffffff;
+    border-color: #a77b55;
+    transform: translateY(-5px);
+}
+
+.why-choose-section .feature h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.why-choose-section .feature p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #777;
+}
+
+.why-choose-section .img-wrap img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Mobile Responsive */
+@media (max-width: 767px) {
+    .why-choose-section .feature {
+        padding: 5px 0;
+    }
+
+    .why-choose-section .feature .icon {
+        width: 55px;
+        height: 55px;
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+
+    .why-choose-section .feature h3 {
+        font-size: 16px;
+    }
+
+    .why-choose-section .feature p {
+        font-size: 13px;
+    }
+}
