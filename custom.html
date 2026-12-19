@@ -2323,6 +2323,30 @@
          .stepfoot button { letter-spacing: .06em; }
       }
 
+
+      /* Customer declaration and signature */
+      .declaration-card {
+         margin-top: 24px;
+         padding: 22px;
+         border: 1px solid #dce5dc;
+         background: #f8faf6;
+      }
+      .declaration-card h4 {
+         margin: 0 0 10px;
+         color: var(--deep);
+         font: 21px var(--serif);
+      }
+      .declaration-card p {
+         color: #687a71;
+         font-size: 11px;
+         line-height: 1.8;
+         margin: 0 0 15px;
+      }
+      @media(max-width:600px) {
+         .declaration-card { padding: 16px 12px; }
+         .signature-head { align-items: flex-start; flex-direction: column; }
+      }
+
    </style>
 </head>
 
@@ -2402,7 +2426,9 @@
                <div class="step" data-page="1">
                   <h3>Choose your materials</h3>
                   <p class="hint">Colour and fabric give your silhouette its character. Final availability is confirmed
-                     by our team.</p><label class="label">Colour palette</label>
+                     by our team.</p>
+                     <p class="hint"><span style="font-weight: bold;color: red;">Disclaimer : </span> Color shades may vary slightly from photos due to studio lighting, device displays, and fabric dye lots.</p>
+                     <label class="label">Colour palette</label>
                   <div class="swatches" id="swatches"></div><label class="label">Fabric selection</label>
                   <div class="chips" id="fabrics"></div>
                   <label class="label">Optional fabric add-ons</label>
@@ -2480,9 +2506,28 @@
                      <div><label class="label">Preferred delivery date</label><input id="date" class="field"
                            type="date"></div>
                   </div><label class="label">Special requests</label><textarea id="notes" class="field" rows="4"
-                     placeholder="Tell us about any special details, modesty preferences or occasion..."></textarea><label
-                     class="toggleline"><input type="checkbox" id="confirm"> I have reviewed my selections and confirm
-                     they are correct.</label>
+                     placeholder="Tell us about any special details, modesty preferences or occasion..."></textarea>
+
+                  <div class="declaration-card">
+                     <h4>Customer declaration & signature</h4>
+                     <p>
+                        I confirm that the customer details, selected design, colour, fabric, size and measurements
+                        provided above are correct to the best of my knowledge. I understand that this is an order
+                        request and that NOWAZA will confirm final price, availability and delivery details before
+                        the order is accepted.
+                     </p>
+                     <div class="field" style="margin:14px 0 10px">
+                        <label class="label">Electronic acknowledgement name</label>
+                        <input class="field" id="declarationName" type="text" placeholder="Your full name" readonly>
+                        <p class="signature-note">Your customer name will be included in the WhatsApp order as your declaration acknowledgement. No signature image is required.</p>
+                     </div>
+                     <label class="toggleline declaration-agree">
+                        <input type="checkbox" id="declarationAgree">
+                        I have read and agree to the customer declaration above. *
+                     </label>
+                  </div>
+                  <label class="toggleline"><input type="checkbox" id="confirm"> I have reviewed my selections and confirm
+                     they are correct. *</label>
                </div>
                <div class="stepfoot"><button class="darkbtn" id="prev"
                      style="visibility:hidden;background:transparent;color:var(--deep)">← Back</button><button
@@ -2576,10 +2621,17 @@
       function renderBuilder() { chipGroup('designChips', designs.map(d => d[0]), state.design, x => { state.design = x; updatePreview() }); $('second').innerHTML = '<option value="">No second choice</option>' + designs.filter(d => d[0] !== state.design).map(d => `<option>${d[0]} – ${d[1]}</option>`).join(''); $('swatches').innerHTML = ''; palette.forEach(([n, c]) => { let b = document.createElement('button'); b.className = 'swatch' + (state.colour === n ? ' active' : ''); b.innerHTML = `<i style="background:${c}"></i><span>${n}</span>`; b.onclick = () => { state.colour = n; $('swatches').querySelectorAll('.swatch').forEach(x => x.classList.toggle('active', x === b)); updatePreview() }; $('swatches').appendChild(b) }); chipGroup('fabrics', ['Nida','Hareer/ Satin','Crepe', 'Linen Blend', 'Chiffon Overlay'], state.fabric, x => { state.fabric = x }); chipGroup('sizes', ['50', '52', '54', '56', '58', '60', '62'], state.size, x => { state.size = x });['occasion', 'fabricAddons', 'units'].forEach(id => { let el = $(id); el.querySelectorAll('.chip').forEach(b => b.onclick = () => { if (id === 'units') { state.unit = b.textContent; document.querySelectorAll('.measure').forEach(i => i.placeholder = state.unit) } if (id === 'occasion') state.occasion = b.textContent; el.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x === b)); updatePreview() }) }); $('second').onchange = updatePreview }
       const measures = ['Shoulder', 'Bust', 'Waist', 'Hip', 'Sleeve length', 'Full length', 'Cuff / wrist', 'Armhole', 'Other']; $('measurements').innerHTML = measures.map(m => `<label>${m}<input class="field measure" data-name="${m}" placeholder="${state.unit}" inputmode="decimal"></label>`).join(''); $('customMeasurements').onchange = e => $('measureArea').style.display = e.target.checked ? 'block' : 'none';
       ['fit', 'cuff', 'length', 'front', 'pockets', 'second', 'quantity', 'customLength'].forEach(id => $(id).addEventListener('change', updatePreview));
+      $('name').addEventListener('input', () => { $('declarationName').value = $('name').value; });
       function updatePreview() { let d = designs.find(x => x[0] === state.design); $('previewCode').textContent = state.design + ' / 08'; $('prevName').textContent = d[1]; $('prevDesc').textContent = d[2]; $('coat').setAttribute('fill', palette.find(x => x[0] === state.colour)[1]); $('prevColor').textContent = state.colour + ' · ' + state.fabric; $('prevSize').textContent = 'Size ' + state.size; $('prevFinish').textContent = $('cuff').value + ' · ' + $('length').value; $('prevQty').textContent = 'Qty ' + $('quantity').value; }
-      function showStep(n) { state.step = Math.max(0, Math.min(4, n)); document.querySelectorAll('.step').forEach((s, i) => s.classList.toggle('active', i === state.step)); document.querySelectorAll('.stepnav').forEach((s, i) => s.classList.toggle('active', i === state.step)); $('progress').querySelectorAll('span').forEach((s, i) => s.classList.toggle('on', i <= state.step)); $('prev').style.visibility = state.step === 0 ? 'hidden' : 'visible'; $('next').textContent = state.step === 4 ? 'Send order on WhatsApp ↗' : ['Continue to fabric →', 'Continue to fit →', 'Add measurements →', 'Customer details →'][state.step] }
+      function showStep(n) { state.step = Math.max(0, Math.min(4, n)); document.querySelectorAll('.step').forEach((s, i) => s.classList.toggle('active', i === state.step)); document.querySelectorAll('.stepnav').forEach((s, i) => s.classList.toggle('active', i === state.step)); $('progress').querySelectorAll('span').forEach((s, i) => s.classList.toggle('on', i <= state.step)); $('prev').style.visibility = state.step === 0 ? 'hidden' : 'visible'; $('next').textContent = state.step === 4 ? 'Send order on WhatsApp ↗' : ['Continue to fabric →', 'Continue to fit →', 'Add measurements →', 'Customer details →'][state.step]; if (state.step === 4) requestAnimationFrame(() => { if (typeof resizeSignaturePad === 'function') resizeSignaturePad(); }); }
       document.querySelectorAll('.stepnav').forEach(b => b.onclick = () => showStep(+b.dataset.step)); $('prev').onclick = () => showStep(state.step - 1); $('next').onclick = () => { if (state.step < 4) { showStep(state.step + 1); return } sendOrder() };
-      function sendOrder() { let name = $('name').value.trim(), phone = $('phone').value.trim(), city = $('city').value.trim(); if (!name || !phone || !city || !$('confirm').checked) { toast('Please complete required details and confirmation.'); return } let d = designs.find(x => x[0] === state.design); let ms = $('customMeasurements').checked ? [...document.querySelectorAll('.measure')].map(x => `${x.dataset.name}: ${x.value || '—'} ${state.unit}`).join('\n') : 'Standard size selected'; let selectedAddons = [...$('fabricAddons').querySelectorAll('.chip.active')].map(x => x.textContent.trim()); let fabricAddons = selectedAddons.length ? selectedAddons.map((item, i) => `${i + 1}. ${item}`).join('\n') : 'None'; let msg = `*NOWAZA CUSTOM ORDER REQUEST*\n━━━━━━━━━━━━━━━━━━\n\n*1. CUSTOMER DETAILS*\n• Name: ${name}\n• WhatsApp: ${phone}\n• Email: ${$('email').value || 'Not provided'}\n• Delivery location: ${city}\n\n*2. DESIGN DETAILS*\n• Design: ${state.design} – ${d[1]}\n• Second choice: ${$('second').value || 'None'}\n• Occasion: ${state.occasion}\n• Colour: ${state.colour}\n\n*3. FABRIC DETAILS*\n• Main fabric: ${state.fabric}\n• Optional Sheila fabric add-ons:\n${fabricAddons}\n\n*4. STYLE & FIT*\n• Size: ${state.size}\n• Fit: ${$('fit').value}\n• Cuff: ${$('cuff').value}\n• Length: ${$('length').value}\n• Front: ${$('front').value}\n• Pockets: ${$('pockets').value}\n• Custom length: ${$('customLength').value || 'Not specified'}\n\n*5. MEASUREMENTS (${state.unit})*\n${ms}\n\n*6. ORDER & DELIVERY*\n• Quantity: ${$('quantity').value}\n• Preferred date: ${$('date').value || 'Flexible'}\n• Special requests: ${$('notes').value || 'None'}\n\n━━━━━━━━━━━━━━━━━━\nKindly confirm availability, final pricing and delivery timing. Thank you!`; window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank') }
+
+      function sendOrder() { let name = $('name').value.trim(), phone = $('phone').value.trim(), city = $('city').value.trim(); if (!name || !phone || !city || !$('confirm').checked || !$('declarationAgree').checked) {
+            toast('Please complete customer details and accept the declaration.');
+            return;
+         } let d = designs.find(x => x[0] === state.design); let ms = $('customMeasurements').checked ? [...document.querySelectorAll('.measure')].map(x => `${x.dataset.name}: ${x.value || '—'} ${state.unit}`).join('\n') : 'Standard size selected'; let selectedAddons = [...$('fabricAddons').querySelectorAll('.chip.active')].map(x => x.textContent.trim()); let fabricAddons = selectedAddons.length ? selectedAddons.map((item, i) => `${i + 1}. ${item}`).join('\n') : 'None'; let msg = `*NOWAZA CUSTOM ORDER REQUEST*\n━━━━━━━━━━━━━━━━━━\n\n*1. CUSTOMER DETAILS*\n• Name: ${name}\n• WhatsApp: ${phone}\n• Email: ${$('email').value || 'Not provided'}\n• Delivery location: ${city}\n\n*2. DESIGN DETAILS*\n• Design: ${state.design} – ${d[1]}\n• Second choice: ${$('second').value || 'None'}\n• Occasion: ${state.occasion}\n• Colour: ${state.colour}\n\n*3. FABRIC DETAILS*\n• Main fabric: ${state.fabric}\n• Optional Sheila fabric add-ons:\n${fabricAddons}\n\n*4. STYLE & FIT*\n• Size: ${state.size}\n• Fit: ${$('fit').value}\n• Cuff: ${$('cuff').value}\n• Length: ${$('length').value}\n• Front: ${$('front').value}\n• Pockets: ${$('pockets').value}\n• Custom length: ${$('customLength').value || 'Not specified'}\n\n*5. MEASUREMENTS (${state.unit})*\n${ms}\n\n*6. ORDER & DELIVERY*\n• Quantity: ${$('quantity').value}\n• Preferred date: ${$('date').value || 'Flexible'}\n• Special requests: ${$('notes').value || 'None'}\n\n━━━━━━━━━━━━━━━━━━\n*7. CUSTOMER DECLARATION*\nI confirm that the details and selections above are correct. I agree that this is an order request and that final price, availability and delivery will be confirmed by NOWAZA.\n• Declaration accepted: YES\n• Acknowledged by customer name: ${name}\n\nKindly confirm availability, final pricing and delivery timing. Thank you!`;
+         window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+      }
       renderProducts(); renderBuilder(); updatePreview(); showStep(0);
    </script>
 </body>
