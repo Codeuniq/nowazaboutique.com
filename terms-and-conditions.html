@@ -34,6 +34,41 @@ table{width:100%;border-collapse:collapse;margin:12px 0 15px;font-size:13px}th{b
 .contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:15px}.contact-links a{padding:10px 17px;border-radius:30px;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.4px}.primary{background:var(--wine);color:#fff}.secondary{border:1px solid #c9aeba;color:var(--wine-dark);background:#fff}
 footer{background:#30262c;color:#e9dfe3;text-align:center;padding:27px 18px;font-size:11px;letter-spacing:.5px}footer strong{font-family:"Playfair Display",serif;letter-spacing:3px;font-size:17px;display:block;margin-bottom:7px}
 @media(max-width:650px){.header-inner{padding:18px 19px}.brand strong{font-size:24px}.hero{padding:45px 20px}.wrap{margin:25px auto 50px;padding:0 14px}.section-head{padding:13px 16px}.section-body{padding:19px 17px 21px}h2{font-size:18px}table{font-size:12px}th,td{padding:9px 8px}.intro{padding:18px}.contact{padding:22px 16px}}
+#google_translate_element select {
+  background: transparent;
+  color: #000;
+  border: none;
+  font-weight: bold;
+  border-radius: 3px;
+  padding: 4px 4px
+}
+
+.goog-te-gadget {
+  color: transparent !important;
+  font-size: 0px;
+}
+
+.goog-text-highlight {
+  background: transparent !important;
+  box-shadow: transparent !important;
+}
+
+body>.skiptranslate,
+.goog-logo-link,
+.gskiptranslate,
+.goog-te-gadget span,
+.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+div#goog-gt-tt {
+  display: none !important;
+}
+
+.goog-te-gadget .goog-te-combo {
+  margin: 0px 0 !important;
+
+}
+
 </style>
 </head>
 <body>
@@ -43,6 +78,17 @@ footer{background:#30262c;color:#e9dfe3;text-align:center;padding:27px 18px;font
     <img src="images/logo.png" alt="Logo" style="width: auto;height: 110px;">
 </a>
 <a class="home" href="https://nowazaboutique.com/">Back to Home ↗</a>
+<a id='google_translate_element'></a>
+            <script>
+              function googleTranslateElementInit() {
+                new google.translate.TranslateElement({
+                  pageLanguage: 'en',
+                  autoDisplay: 'true',
+                  includedLanguages: 'en,ar,fr,zh-CN,hi,ja', // <- remove this line to show all language
+                  layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL
+                }, 'google_translate_element');
+              }
+            </script>
 </div></header>
 <section class="hero">
 <div class="eyebrow">NOWAZA BOUTIQUE · CUSTOMER INFORMATION</div>
@@ -132,5 +178,7 @@ footer{background:#30262c;color:#e9dfe3;text-align:center;padding:27px 18px;font
 </div>
 </div>
 </main>
+
+    <script src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'></script>
 <!-- <footer><strong>NOWAZA BOUTIQUE</strong>Ajman Free Zone, United Arab Emirates<br>+971 56 613 6798 &nbsp; | &nbsp; nowazaboutique26@gmail.com<br><br>© NOWAZA BOUTIQUE. All Rights Reserved.</footer> -->
 </body></html>

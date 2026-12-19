@@ -2347,6 +2347,40 @@
          .signature-head { align-items: flex-start; flex-direction: column; }
       }
 
+      #google_translate_element select {
+  background: transparent;
+  color: #000;
+  border: none;
+  font-weight: bold;
+  border-radius: 3px;
+  padding: 4px 4px
+}
+
+.goog-te-gadget {
+  color: transparent !important;
+  font-size: 0px;
+}
+
+.goog-text-highlight {
+  background: transparent !important;
+  box-shadow: transparent !important;
+}
+
+body>.skiptranslate,
+.goog-logo-link,
+.gskiptranslate,
+.goog-te-gadget span,
+.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+div#goog-gt-tt {
+  display: none !important;
+}
+
+.goog-te-gadget .goog-te-combo {
+  margin: 0px 0 !important;
+
+}
    </style>
 </head>
 
@@ -2359,8 +2393,19 @@
                href="#experience">Our Promise</a><a href="#faq">FAQ</a></div> -->
          <div class="navtools"><button class="goldbtn"
                onclick="window.location.href='index.html'">Back To Home</button></div>
+               <div class="navtools"><button id='google_translate_element'></button></div>
+                <script>
+              function googleTranslateElementInit() {
+                new google.translate.TranslateElement({
+                  pageLanguage: 'en',
+                  autoDisplay: 'true',
+                  includedLanguages: 'en,ar,fr,zh-CN,hi,ja', // <- remove this line to show all language
+                  layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL
+                }, 'google_translate_element');
+              }
+            </script>
       </nav>
-   </header>
+   </header>  
    <main id="top">
       <!-- <section class="hero">
          <div class="hero-copy"><span class="eyebrow">The NOWAZA Bespoke Experience</span>
@@ -2634,6 +2679,7 @@
       }
       renderProducts(); renderBuilder(); updatePreview(); showStep(0);
    </script>
+   <script src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'></script>
 </body>
 
 </html>
