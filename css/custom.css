@@ -1383,3 +1383,68 @@ div {
         font-size: 13px;
     }
 }
+
+
+.nowaza-custom-hero {
+      position: relative;
+      width: 100%;
+      min-height: 420px;
+      aspect-ratio: 1672 / 941;
+      background-image: url("../images/nowaza-custom-banner");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+    /* The artwork's original eyebrow reads NOWAZA BESPOKE.
+       This small overlay changes that label to NOWAZA CUSTOM. */
+    .brand-label {
+      position: absolute;
+      left: 6.45%;
+      top: 20.2%;
+      color: #9a7847;
+      background: rgba(239, 229, 212, .96);
+      padding: 2px 5px 3px 0;
+      font-size: clamp(10px, 1.55vw, 22px);
+      line-height: 1.2;
+      letter-spacing: .30em;
+      font-weight: 400;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .custom-link {
+      position: absolute;
+      left: 6.4%;
+      top: 71.8%;
+      width: 30.3%;
+      height: 9.2%;
+      display: block;
+      cursor: pointer;
+      border-radius: 0;
+      text-decoration: none;
+      outline-offset: 5px;
+    }
+    .custom-link:focus-visible {
+      outline: 3px solid #a88752;
+    }
+    @media (max-width: 700px) {
+      .nowaza-custom-hero {
+        min-height: 0;
+        aspect-ratio: 1672 / 941;
+        background-position: center;
+      }
+      .brand-label {
+        font-size: clamp(7px, 1.55vw, 12px);
+      }
+    }
+    @media (max-width: 430px) {
+      .nowaza-custom-hero {
+        min-height: 235px;
+      }
+      .custom-link {
+        left: 6.4%;
+        top: 71.8%;
+        width: 31%;
+        height: 9.2%;
+      }
+    }
