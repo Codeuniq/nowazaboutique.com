@@ -70,3 +70,70 @@
 })()
 
 
+/* =========================================
+   NOWAZA POPUP CONTROLS
+========================================= */
+
+const nowazaPopup = document.getElementById('nowazaModal');
+
+let nowazaPreviousFocus = null;
+
+function openNowazaModal() {
+
+  nowazaPreviousFocus = document.activeElement;
+
+  nowazaPopup.classList.add('active');
+
+  document.body.style.overflow = 'hidden';
+
+  setTimeout(() => {
+    nowazaPopup.querySelector('.nowaza-dismiss').focus();
+  }, 500);
+
+}
+
+function closeNowazaModal() {
+
+  nowazaPopup.classList.remove('active');
+
+  document.body.style.overflow = '';
+
+  if (nowazaPreviousFocus) {
+    nowazaPreviousFocus.focus();
+  }
+
+}
+
+
+/* AUTO OPEN */
+
+window.addEventListener('load', function() {
+
+  setTimeout(openNowazaModal, 700);
+
+});
+
+
+/* CLICK OUTSIDE */
+
+nowazaPopup.addEventListener('click', function(event) {
+
+  if (event.target === nowazaPopup) {
+    closeNowazaModal();
+  }
+
+});
+
+
+/* ESCAPE KEY */
+
+document.addEventListener('keydown', function(event) {
+
+  if (
+    event.key === 'Escape' &&
+    nowazaPopup.classList.contains('active')
+  ) {
+    closeNowazaModal();
+  }
+
+});

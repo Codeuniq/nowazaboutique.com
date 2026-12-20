@@ -1483,3 +1483,771 @@ div#goog-gt-tt {
   margin: 0px 0 !important;
 
 }
+
+/* =========================================
+   NOWAZA DESIGN VARIABLES
+========================================= */
+
+.nowaza-stage {
+  --gold: #c7a77b;
+  --champagne: #ead8b9;
+  --cream: #f6f1e9;
+  --dark: #e6dfc6;
+  --muted: #88877f;
+
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(12, 14, 12, .78);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: opacity .5s ease,
+              visibility .5s ease;
+}
+
+.nowaza-stage.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* =========================================
+   MAIN CARD
+========================================= */
+
+.nowaza-card {
+  position: relative;
+
+  width: min(900px, 94vw);
+  height: min(520px, 84vh);
+
+  min-height: 400px;
+
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+
+  background: var(--dark);
+
+  overflow: hidden;
+
+  border: 1px solid rgba(199,167,123,.45);
+
+  box-shadow:
+    0 35px 100px rgba(0,0,0,.5),
+    0 0 50px rgba(199,167,123,.07);
+
+  transform: translateY(35px) scale(.94);
+  opacity: 0;
+
+  transition:
+    transform .8s cubic-bezier(.16,1,.3,1),
+    opacity .6s ease;
+}
+
+.nowaza-stage.active .nowaza-card {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+.nowaza-dismiss {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+
+  z-index: 30;
+
+  width: 37px;
+  height: 37px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.4);
+
+  background: rgba(20,20,18,.3);
+  backdrop-filter: blur(10px);
+
+  cursor: pointer;
+
+  transition: .35s;
+}
+
+.nowaza-dismiss span {
+  position: absolute;
+
+  width: 13px;
+  height: 1px;
+
+  background: white;
+
+  transform: rotate(45deg);
+}
+
+.nowaza-dismiss span:last-child {
+  transform: rotate(-45deg);
+}
+
+.nowaza-dismiss:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  transform: rotate(90deg);
+}
+
+
+/* =========================================
+   LEFT IMAGE ARTWORK
+========================================= */
+
+.nowaza-artwork {
+  position: relative;
+
+  min-width: 0;
+  height: 100%;
+
+  overflow: hidden;
+
+  background: #39352e;
+}
+
+.nowaza-art-image {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transform: scale(1.12);
+
+  transition: transform 2s cubic-bezier(.16,1,.3,1);
+}
+
+.nowaza-stage.active .nowaza-art-image {
+  transform: scale(1);
+}
+
+.nowaza-image-shade {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0,0,0,.24),
+      transparent 35%,
+      transparent 55%,
+      rgba(0,0,0,.62)
+    );
+
+  pointer-events: none;
+}
+
+/* IMAGE BRAND */
+
+.nowaza-image-top {
+  position: absolute;
+  top: 25px;
+  left: 27px;
+  right: 27px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: white;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8px;
+
+  letter-spacing: 3px;
+}
+
+.nowaza-image-brand {
+  font-family: 'Playfair Display', serif;
+
+  font-size: 29px;
+  font-weight: 500;
+
+  letter-spacing: -2px;
+}
+
+/* IMAGE TYPOGRAPHY */
+
+.nowaza-image-bottom {
+  position: absolute;
+  bottom: 55px;
+  left: 28px;
+
+  display: flex;
+  flex-direction: column;
+
+  color: white;
+
+  font-family: 'DM Sans', sans-serif;
+
+  font-size: 9px;
+  font-weight: 500;
+
+  letter-spacing: 5px;
+}
+
+.nowaza-image-script {
+  margin-top: 3px;
+
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+
+  font-size: clamp(35px, 5vw, 55px);
+  font-weight: 400;
+
+  letter-spacing: 0;
+}
+
+.nowaza-image-index {
+  position: absolute;
+  bottom: 23px;
+  right: 25px;
+
+  color: rgba(255,255,255,.8);
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8px;
+
+  letter-spacing: 2px;
+}
+
+
+/* =========================================
+   RIGHT INFORMATION PANEL
+========================================= */
+
+.nowaza-info {
+  position: relative;
+
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 32px 35px 24px;
+
+  color: var(--cream);
+
+  background:
+    radial-gradient(
+      ellipse at 80% 15%,
+      rgba(199,167,123,.09),
+      transparent 55%
+    ),
+    #191b18;
+}
+
+
+/* TOP BAR */
+
+.nowaza-info-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  padding-bottom: 19px;
+
+  border-bottom: 1px solid rgba(199,167,123,.25);
+}
+
+.nowaza-wordmark {
+  font-family: 'DM Sans', sans-serif;
+
+  font-size: 17px;
+  font-weight: 700;
+
+  letter-spacing: 5px;
+}
+
+.nowaza-wordmark span {
+  color: var(--gold);
+}
+
+.nowaza-collection {
+  color: #a9a397;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 7px;
+
+  letter-spacing: 1.7px;
+}
+
+
+/* CENTER CONTENT */
+
+.nowaza-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+
+  padding: 20px 0;
+}
+
+
+/* EYEBROW */
+
+.nowaza-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  color: var(--gold);
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.nowaza-eyebrow span {
+  width: 19px;
+  height: 1px;
+
+  background: var(--gold);
+}
+
+
+/* MAIN HEADING */
+
+.nowaza-center h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+
+  font-size: clamp(44px, 5vw, 62px);
+  line-height: 1.12;
+
+  font-weight: 400;
+  letter-spacing: -1.5px;
+
+  color: var(--cream);
+
+  margin: 25px 0 18px;
+}
+
+.nowaza-center h2 em {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+
+/* GOLD DECORATION */
+
+.nowaza-gold-line {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  width: 100%;
+  max-width: 150px;
+
+  color: var(--gold);
+}
+
+.nowaza-gold-line span {
+  flex: 1;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold)
+  );
+}
+
+.nowaza-gold-line span:last-child {
+  background: linear-gradient(
+    90deg,
+    var(--gold),
+    transparent
+  );
+}
+
+.nowaza-gold-line i {
+  font-size: 14px;
+  font-style: normal;
+}
+
+
+/* SHORT DESCRIPTION */
+
+.nowaza-subtitle {
+  font-family: 'DM Sans', sans-serif;
+
+  font-size: 12px;
+  font-weight: 400;
+
+  letter-spacing: .5px;
+
+  color: #b7b3a9;
+
+  margin: 20px 0 27px;
+}
+
+
+/* =========================================
+   PREMIUM CTA
+========================================= */
+
+.nowaza-action {
+  position: relative;
+
+  width: 100%;
+  max-width: 290px;
+
+  min-height: 56px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding: 0 20px;
+
+  overflow: hidden;
+
+  background: var(--gold);
+  color: #191b18;
+
+  border: 1px solid var(--gold);
+
+  text-decoration: none;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  transition: .4s ease;
+}
+
+.nowaza-action-text,
+.nowaza-action-icon {
+  position: relative;
+  z-index: 2;
+}
+
+.nowaza-action-icon {
+  font-size: 23px;
+  font-weight: 400;
+
+  transition: transform .4s ease;
+}
+
+/* LIGHT SWEEP */
+
+.nowaza-button-shine {
+  position: absolute;
+  top: -100%;
+  left: -55%;
+
+  width: 35%;
+  height: 300%;
+
+  background: rgba(255,255,255,.35);
+
+  transform: rotate(25deg);
+
+  animation: nowazaShine 4s ease-in-out infinite;
+}
+
+@keyframes nowazaShine {
+  0%, 60% {
+    left: -55%;
+  }
+
+  100% {
+    left: 150%;
+  }
+}
+
+.nowaza-action:hover {
+  background: transparent;
+  color: var(--champagne);
+  border-color: var(--champagne);
+
+  box-shadow: 0 0 25px rgba(199,167,123,.14);
+}
+
+.nowaza-action:hover .nowaza-action-icon {
+  transform: translate(5px,-4px);
+}
+
+
+/* DISCOVER LINE */
+
+.nowaza-discover {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: 22px;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 7px;
+
+  letter-spacing: 2px;
+  color: #88877f;
+}
+
+.nowaza-discover-line {
+  width: 22px;
+  height: 1px;
+
+  background: var(--gold);
+}
+
+
+/* BOTTOM */
+
+.nowaza-info-bottom {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  padding-top: 17px;
+
+  border-top: 1px solid rgba(199,167,123,.25);
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 7px;
+
+  letter-spacing: 1.5px;
+  color: #aaa69c;
+}
+
+
+/* =========================================
+   DESKTOP HOVER EFFECT
+========================================= */
+
+@media (hover: hover) {
+
+  .nowaza-artwork::after {
+    content: '';
+
+    position: absolute;
+    inset: 0;
+
+    border: 1px solid rgba(255,255,255,.12);
+
+    pointer-events: none;
+    transition: .5s;
+  }
+
+  .nowaza-card:hover .nowaza-artwork::after {
+    inset: 10px;
+  }
+
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+  .nowaza-card {
+    width: min(680px, 95vw);
+    height: min(470px, 82vh);
+
+    grid-template-columns: .95fr 1.05fr;
+  }
+
+  .nowaza-info {
+    padding: 25px 23px 19px;
+  }
+
+  .nowaza-center h2 {
+    font-size: clamp(40px, 6vw, 52px);
+  }
+
+  .nowaza-image-bottom {
+    left: 20px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 550px) {
+
+  .nowaza-stage {
+    padding: 13px;
+  }
+
+  .nowaza-card {
+    width: 100%;
+    max-width: 390px;
+
+    height: auto;
+    max-height: 88vh;
+
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .nowaza-artwork {
+    order: 1;
+
+    width: 100%;
+
+    height: 215px;
+    min-height: 215px;
+
+    flex-shrink: 0;
+  }
+
+  .nowaza-image-top {
+    top: 17px;
+    left: 19px;
+    right: 19px;
+  }
+
+  .nowaza-image-bottom {
+    left: 20px;
+    bottom: 19px;
+  }
+
+  .nowaza-image-script {
+    font-size: 34px;
+  }
+
+  .nowaza-image-index {
+    bottom: 17px;
+    right: 17px;
+    font-size: 7px;
+  }
+
+  .nowaza-info {
+    order: 2;
+
+    padding: 21px 21px 17px;
+  }
+
+  .nowaza-info-top {
+    padding-bottom: 13px;
+  }
+
+  .nowaza-wordmark {
+    font-size: 14px;
+  }
+
+  .nowaza-collection {
+    font-size: 6px;
+  }
+
+  .nowaza-center {
+    padding: 23px 0 21px;
+  }
+
+  .nowaza-center h2 {
+    font-size: clamp(43px, 12vw, 54px);
+    margin: 18px 0 15px;
+  }
+
+  .nowaza-subtitle {
+    font-size: 11px;
+    margin: 17px 0 22px;
+  }
+
+  .nowaza-action {
+    max-width: 100%;
+    min-height: 53px;
+
+    font-size: 9px;
+    letter-spacing: 1.8px;
+  }
+
+  .nowaza-info-bottom {
+    padding-top: 13px;
+    font-size: 6px;
+  }
+
+  .nowaza-dismiss {
+    top: 10px;
+    right: 10px;
+  }
+
+}
+
+
+/* EXTRA SMALL PHONES */
+
+@media (max-width: 350px) {
+
+  .nowaza-artwork {
+    height: 180px;
+    min-height: 180px;
+  }
+
+  .nowaza-info {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .nowaza-center h2 {
+    font-size: 41px;
+  }
+
+  .nowaza-collection {
+    letter-spacing: .7px;
+  }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nowaza-stage *,
+  .nowaza-stage *::before,
+  .nowaza-stage *::after {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+
+}
