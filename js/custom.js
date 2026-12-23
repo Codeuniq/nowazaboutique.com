@@ -137,3 +137,48 @@ document.addEventListener('keydown', function(event) {
   }
 
 });
+
+function startNewSlider() {
+
+    const track = document.getElementById("new_items");
+    const slider = document.querySelector(".slider");
+
+    if (!track || !slider) return;
+
+    const images = track.querySelectorAll("img");
+
+    if (images.length === 0) return;
+
+    Promise.all(
+        Array.from(images).map(img => {
+            if (img.complete) return Promise.resolve();
+
+            return new Promise(resolve => {
+                img.addEventListener("load", resolve, { once: true });
+                img.addEventListener("error", resolve, { once: true });
+            });
+        })
+    ).then(() => {
+
+        const distance = track.scrollWidth - slider.clientWidth;
+
+        if (distance <= 0) return;
+
+        const duration = distance / 60;
+
+        track.style.animation = "none";
+        track.style.setProperty("--scroll-distance", `-${distance}px`);
+
+        void track.offsetWidth;
+
+        track.style.animation = `scroll ${duration}s linear infinite`;
+
+    });
+}
+
+// Wait for backend content
+window.addEventListener("load", startNewSlider);
+
+// Also try after backend rendering
+setTimeout(startNewSlider, 1000);
+setTimeout(startNewSlider, 2500);

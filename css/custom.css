@@ -494,9 +494,11 @@ div {
 /* Track */
 
 .slide-track {
-    display: flex;
+     display: flex;
+    width: max-content;
     gap: 30px;
-    animation: scroll 12s linear infinite;
+    animation: scroll 30s linear infinite;
+    will-change: transform;
 }
 
 /* Card */
@@ -549,15 +551,13 @@ div {
 /* Animation */
 
 @keyframes scroll {
-
-    0% {
+    from {
         transform: translateX(0);
     }
 
-    100% {
-        transform: translateX(-50%);
+    to {
+        transform: translateX(var(--scroll-distance));
     }
-
 }
 
 /* Pause */
