@@ -1505,7 +1505,12 @@ div#goog-gt-tt {
 
   padding: 20px;
 
-  background: rgba(12, 14, 12, .78);
+  background:
+    url("../images/POP.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
