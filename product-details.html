@@ -33,29 +33,90 @@
 <body onload="load_item_details()">
 	<section>
 		<!-- ===== HEADER ===== -->
-		<header class="header">
+		
+<header class="header">
 
-			<div class="mobile-menu d-block d-sm-none" id="menuBtn">
-				<i class="fas fa-bars"></i>
-			</div>
-			<div class="social-icons">
-				<a href="https://www.instagram.com/nowazaboutique/" target="_blank"><i class="fab fa-instagram"></i></a>
-				<i class="fab fa-whatsapp"></i>
-			</div>
+    <div class="mobile-menu d-block d-sm-none" id="menuBtn">
+        <i class="fas fa-bars"></i>
+    </div>
 
-			<div class="logo">
-				<a href="index.html"><img src="images/logo.png" alt="Logo" style="width: auto;height: 110px;"></a>
-			</div>
+    <div class="social-icons">
+        <a href="https://www.instagram.com/nowazaboutique/" target="_blank">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <i class="fab fa-whatsapp"></i>
+    </div>
 
-			<div class="header-icons">
-				<!-- <i class="fa fa-phone"></i> -->
-				<div class="cart-icon" onclick="open_cart_popup()">
-					<i class="fa fa-shopping-bag" style="color: black;"></i>
-					<span id="cartCount">1</span>
-				</div>
-			</div>
+    <div class="logo">
+        <a href="index.html">
+            <img src="images/logo.png" alt="Logo"
+                 style="width: auto;height: 110px;">
+        </a>
+    </div>
 
-		</header>
+    <div class="header-icons">
+
+        <!-- Shopping Cart -->
+        <div class="cart-icon" onclick="open_cart_popup()">
+            <i class="fa fa-shopping-bag" style="color: black;"></i>
+            <span id="cartCount">1</span>
+        </div>
+
+        <!-- Currency Dropdown -->
+        <div class="currency-dropdown" id="currencyDropdown">
+
+            <button class="currency-toggle"
+                    id="currencyToggle"
+                    type="button">
+
+                <img src="https://flagcdn.com/w40/ae.png"
+                     class="currency-flag"
+                     id="currencyFlag"
+                     alt="UAE Flag">
+
+                <span id="currencyCode">AED</span>
+
+                <i class="fas fa-chevron-down currency-arrow"></i>
+
+            </button>
+
+            <div class="currency-options">
+
+                <button class="currency-option active"
+                        type="button"
+                        data-code="AED"
+                        data-flag="https://flagcdn.com/w40/ae.png">
+
+                    <img src="https://flagcdn.com/w40/ae.png"
+                         class="currency-flag" alt="UAE Flag">
+
+                    <span>
+                        <strong>AED</strong>
+                        <small>UAE Dirham</small>
+                    </span>
+                </button>
+
+                <button class="currency-option"
+                        type="button"
+                        data-code="INR"
+                        data-flag="https://flagcdn.com/w40/in.png">
+
+                    <img src="https://flagcdn.com/w40/in.png"
+                         class="currency-flag" alt="India Flag">
+
+                    <span>
+                        <strong>INR</strong>
+                        <small>Indian Rupee</small>
+                    </span>
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+</header>
+
 		<!-- ===== NAVBAR ===== -->
 		<nav class="navbar" id="navbar">
 			<a href="index.html">Home</a>
