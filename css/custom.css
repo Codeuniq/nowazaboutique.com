@@ -1749,7 +1749,6 @@ div#goog-gt-tt {
 
 .nowaza-info {
   position: relative;
-
   min-width: 0;
 
   display: flex;
@@ -1760,13 +1759,10 @@ div#goog-gt-tt {
 
   color: var(--cream);
 
-  background:
-    radial-gradient(
-      ellipse at 80% 15%,
-      rgba(199,167,123,.09),
-      transparent 55%
-    ),
-    #191b18;
+  background-image: url("../images/POP1.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 
