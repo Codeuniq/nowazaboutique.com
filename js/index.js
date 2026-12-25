@@ -49,14 +49,15 @@ function load_website_data() {
 }
 
 function featuredProductCard(product) {
-	const product_price = product.product_price || "0.00";
-	const offer_price = product.offer_price || "0.00";
+	const product_price = { aed: product.product_price, inr: product.product_price_inr };
+	const offer_price = { aed: product.offer_price, inr: product.offer_price_inr };
 	const item_code = product.product || "";
 	const item_name = product.product_name || "";
 	const featured_image = product.featured_image || "images/item_place_holder.png";
+	const slug = (product.product_category || "").toLowerCase().replace(/[\s-]+/g, "_");
 
 	return `
-		<div class="swiper-slide" onclick="window.location.href='product-details.html?code=${encodeURIComponent(item_code)}'" style="cursor: pointer;">
+		<div class="swiper-slide" onclick="window.location.href='product-details.html?code=${encodeURIComponent(item_code).replace(/'/g, "%27")}&category=${encodeURIComponent(slug)}'" style="cursor: pointer;">
 			<div class="product-card">
 				<div class="product-img">
 					<img src="${featured_image}" alt="${item_name}">
@@ -64,8 +65,8 @@ function featuredProductCard(product) {
 				<div class="product-info">
 					<h3>${item_name}</h3>
 					<div class="price">
-						<span class="old">${product_price} AED</span>
-						<span class="new">${offer_price} AED</span>
+						${NowazaCurrency.priceTag(product_price, { className: "old", height: 11 })}
+						${NowazaCurrency.priceTag(offer_price, { className: "new", height: 12 })}
 					</div>
 				</div>
 			</div>

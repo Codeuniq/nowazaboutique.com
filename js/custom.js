@@ -74,11 +74,14 @@
    NOWAZA POPUP CONTROLS
 ========================================= */
 
+/* The popup markup only exists on the home page. */
 const nowazaPopup = document.getElementById('nowazaModal');
 
 let nowazaPreviousFocus = null;
 
 function openNowazaModal() {
+
+  if (!nowazaPopup) return;
 
   nowazaPreviousFocus = document.activeElement;
 
@@ -93,6 +96,8 @@ function openNowazaModal() {
 }
 
 function closeNowazaModal() {
+
+  if (!nowazaPopup) return;
 
   nowazaPopup.classList.remove('active');
 
@@ -116,13 +121,17 @@ window.addEventListener('load', function() {
 
 /* CLICK OUTSIDE */
 
-nowazaPopup.addEventListener('click', function(event) {
+if (nowazaPopup) {
 
-  if (event.target === nowazaPopup) {
-    closeNowazaModal();
-  }
+  nowazaPopup.addEventListener('click', function(event) {
 
-});
+    if (event.target === nowazaPopup) {
+      closeNowazaModal();
+    }
+
+  });
+
+}
 
 
 /* ESCAPE KEY */
@@ -131,7 +140,7 @@ document.addEventListener('keydown', function(event) {
 
   if (
     event.key === 'Escape' &&
-    nowazaPopup.classList.contains('active')
+    nowazaPopup?.classList.contains('active')
   ) {
     closeNowazaModal();
   }
@@ -183,77 +192,4 @@ window.addEventListener("load", startNewSlider);
 setTimeout(startNewSlider, 1000);
 setTimeout(startNewSlider, 2500);
 
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const dropdown = document.getElementById("currencyDropdown");
-    const toggle = document.getElementById("currencyToggle");
-    const flag = document.getElementById("currencyFlag");
-    const code = document.getElementById("currencyCode");
-
-    const options = document.querySelectorAll(".currency-option");
-
-    // Open / Close Dropdown
-    toggle.addEventListener("click", function (e) {
-        e.stopPropagation();
-        dropdown.classList.toggle("open");
-    });
-
-    // Select Currency
-    options.forEach(function (option) {
-
-        option.addEventListener("click", function () {
-
-            const selectedCode = this.dataset.code;
-            const selectedFlag = this.dataset.flag;
-
-            // Update selected currency
-            flag.src = selectedFlag;
-            flag.alt = selectedCode + " Flag";
-            code.textContent = selectedCode;
-
-            // Active selection
-            options.forEach(function (item) {
-                item.classList.remove("active");
-            });
-
-            this.classList.add("active");
-
-            // Close dropdown
-            dropdown.classList.remove("open");
-
-            // Save selected currency
-            localStorage.setItem("nowazaCurrency", selectedCode);
-
-            // Notify other website scripts
-            document.dispatchEvent(
-                new CustomEvent("currencyChanged", {
-                    detail: { currency: selectedCode }
-                })
-            );
-
-        });
-
-    });
-
-    // Restore saved currency
-    const savedCurrency = localStorage.getItem("nowazaCurrency");
-
-    if (savedCurrency) {
-        const savedOption = document.querySelector(
-            '.currency-option[data-code="' + savedCurrency + '"]'
-        );
-
-        if (savedOption) {
-            savedOption.click();
-        }
-    }
-
-    // Close when clicking outside
-    document.addEventListener("click", function (e) {
-        if (!dropdown.contains(e.target)) {
-            dropdown.classList.remove("open");
-        }
-    });
-
-});
+/* Currency dropdown and price rendering live in js/currency.js */

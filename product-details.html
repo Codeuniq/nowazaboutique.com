@@ -144,8 +144,7 @@
 			<div class="cart-footer">
 				<div class="total">
 					<span>Total</span>
-					<strong><img src="images/aed.webp"
-							style="height:12px;width:auto;margin-top:-4px;padding-right:2px;" />25.00</strong>
+					<strong><span data-price data-aed="0" data-inr="0" data-height="12"></span></strong>
 				</div>
 				<a id="checkout" href="https://wa.me/+971566136798?text=I'd like to place an order." target="_blank"
 					style="flex:1;">
@@ -166,7 +165,7 @@
 	<section class="product-details">
 		<div class="container">
 			<div class="mb-4">
-				<a href="shop.html" onclick="window.location.reload();">
+				<a href="shop.html" id="backToShopLink">
 					← Back to Products
 				</a>
 			</div>
@@ -329,6 +328,7 @@
 	<script src="js/tiny-slider.js"></script>
 	<script src="js/custom.js"></script>
 	<script src="js/style.js"></script>
+	<script src="js/currency.js"></script>
 	<script src="js/config.js"></script>
 	<script src="js/product-detail.js"></script>
 	<script src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'></script>

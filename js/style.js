@@ -20,7 +20,10 @@ function autoSlide() {
 	slides.style.transform = `translateX(${-index * 100}%)`;
 }
 
-setInterval(autoSlide, 4000);
+// The hero slider only exists on the home page.
+if (slides && slide.length) {
+	setInterval(autoSlide, 4000);
+}
 
 
 var swiper = new Swiper(".trending-slider", {

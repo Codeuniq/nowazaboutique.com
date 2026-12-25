@@ -1,6 +1,16 @@
 const sliderState = {};
 const API_BASE_URL = CONFIG.API_BASE_URL
 
+/* Tab panes and item containers are keyed by the slugified category. */
+function categorySlug(category) {
+	return (category || "").toLowerCase().replace(/[\s-]+/g, "_");
+}
+
+/* Safe for use inside a single-quoted onclick attribute. */
+function urlPart(value) {
+	return encodeURIComponent(value || "").replace(/'/g, "%27");
+}
+
 /* LOAD PRODUCTS */
 function load_items() {
 	// Iniatial page load
@@ -18,8 +28,7 @@ function load_items() {
 			});
 
 			products.forEach((product, index) => {
-				const category = product.item_category?.toLowerCase().replace(/[\s-]+/g, "_")
-				const container = document.getElementById(`${category}_items`);
+				const container = document.getElementById(`${categorySlug(product.item_category)}_items`);
 				if (!container) return;
 
 				container.insertAdjacentHTML(
@@ -34,9 +43,10 @@ function load_items() {
 
 /* PRODUCT CARD TEMPLATE */
 function productCardTemplate(product, index) {
-	const price = product.item_price || "0.00";
+	const price = { aed: product.item_price, inr: product.item_price_inr };
 	const item_code = product.name || "";
 	const item_name = product.item_name || "";
+	const details_url = `product-details.html?code=${urlPart(item_code)}&category=${urlPart(categorySlug(product.item_category))}`;
 
 	const images = product.images?.length
 		? product.images
@@ -76,14 +86,11 @@ function productCardTemplate(product, index) {
 			<div class="p-2" style="display:flex; justify-content:space-between; align-items:center;">
 				<div class="pricing">
 					<p class="price">
-						<span>
-							<img src="images/aed.webp" style="height:12px; margin-top:-2px; padding-right:2px;" />
-							${price}
-						</span>
+						${NowazaCurrency.priceTag(price)}
 					</p>
 				</div>
 			</div>
-			<div class="text p-2 pt-0" onclick="window.location.href='product-details.html?code=${item_code}'" style="cursor:pointer;">
+			<div class="text p-2 pt-0" onclick="window.location.href='${details_url}'" style="cursor:pointer;">
 				<h2 style="display:none;">${item_code}</h2>
 				<h3>${item_name}</h3>
 				<div class="d-flex margb">
@@ -135,6 +142,26 @@ function slidePrev(index) {
 	slider.style.transform = `translateX(-${sliderState[index] * 100}%)`;
 }
 
+/* IF WE ARRIVED BACK FROM product-details.html, OPEN THE TAB WE CAME FROM */
+function activateCategoryFromURL() {
+	const cat = new URLSearchParams(window.location.search).get("category");
+	if (!cat) return;
+
+	const tabPane = document.getElementById(cat);
+	const tabLink = document.querySelector(`.nav-tabs a[href="#${cat}"]`);
+	if (!tabPane || !tabLink) return;
+
+	document.querySelectorAll(".nav-tabs .nav-link").forEach(link => link.classList.remove("active"));
+	document.querySelectorAll(".tab-pane").forEach(pane => pane.classList.remove("show", "active"));
+
+	tabLink.classList.add("active");
+	tabPane.classList.add("show", "active");
+
+	tabPane.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.addEventListener("DOMContentLoaded", activateCategoryFromURL);
+
 function order_via_whatsapp(el) {
 	const product = el.closest(".product");
 	if (!product) return;
@@ -153,6 +180,11 @@ function order_via_whatsapp(el) {
 
 function getCart() {
 	return JSON.parse(localStorage.getItem("cart")) || [];
+}
+
+/* Carts saved before the currency switch hold a single AED price. */
+function cartItemPrices(item) {
+	return { aed: item.price_aed ?? item.price, inr: item.price_inr };
 }
 
 function saveCart(cart) {
@@ -178,9 +210,12 @@ function renderCart() {
 	let total = 0;
 	let whatsappText = "I'd like to place an order:%0A";
 
+	// One currency for the whole cart, so the total never mixes two.
+	const currency = NowazaCurrency.common(cart.map(cartItemPrices));
+
 	if (!cart.length) {
 		container.innerHTML = "<p style='text-align:center'>Cart is empty</p>";
-		totalEl.innerHTML = "0.00";
+		totalEl.innerHTML = NowazaCurrency.symbol(currency, 12) + "0.00";
 		checkoutBtn.style.pointerEvents = "none";  // ← disable
 		checkoutBtn.style.opacity = "0.4";          // ← dim it
 		return;
@@ -190,10 +225,11 @@ function renderCart() {
 	checkoutBtn.style.opacity = "1";
 
 	cart.forEach((item, index) => {
-		let item_total = item.price * item.qty;
+		const prices = cartItemPrices(item);
+		const item_total = NowazaCurrency.amount(prices, currency) * item.qty;
 		total += item_total;
 
-		whatsappText += `*${item.id}* - *${item.name}* ( *${item.size}* ) x ${item.qty} - ${item_total.toFixed(2)} AED %0A`;
+		whatsappText += `*${item.id}* - *${item.name}* ( *${item.size}* ) x ${item.qty} - ${item_total.toFixed(2)} ${currency} %0A`;
 
 		container.innerHTML += `
 		<div class="cart-item">
@@ -206,8 +242,7 @@ function renderCart() {
 				<h5 style="color: #000;">Size : ${item.size}</h5>
 				<div class="price-qty">
 					<p class="price">
-						<img src="images/aed.webp" style="height:15px;margin-top:-4px;padding-right:2px;">
-						<span>${item.price.toFixed(2)}</span>
+						${NowazaCurrency.priceTag(prices, { height: 15, currency: currency })}
 					</p>
 
 					<div class="qty modern-qty">
@@ -223,12 +258,9 @@ function renderCart() {
 	  `;
 	});
 
-	whatsappText += `%0ATotal: ${total.toFixed(2)} AED`;
+	whatsappText += `%0ATotal: ${total.toFixed(2)} ${currency}`;
 
-	totalEl.innerHTML = `
-	  <img src="images/aed.webp" style="height:12px;margin-top:-4px;padding-right:2px;">
-	  ${total.toFixed(2)}
-	`;
+	totalEl.innerHTML = NowazaCurrency.symbol(currency, 12) + total.toFixed(2);
 
 	document.getElementById("checkout").href = `https://wa.me/+971566136798?text=${whatsappText}`;
 }
@@ -267,3 +299,8 @@ function updateCartCount() {
 		cartCountEl.style.display = "none";
 	}
 }
+
+/* Redraw the cart when the shopper switches currency. */
+document.addEventListener("currencyChanged", function () {
+	if (document.getElementById("cartModal")?.style.display === "flex") renderCart();
+});

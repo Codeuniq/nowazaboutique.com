@@ -1,6 +1,26 @@
 const API_BASE_URL = CONFIG.API_BASE_URL;
-const code = new URLSearchParams(window.location.search).get('code');
+const urlParams = new URLSearchParams(window.location.search);
+const code = urlParams.get('code');
+const category = urlParams.get('category');
 const sliderState = {};
+
+/* Tab panes on shop.html are keyed by the slugified category. */
+function categorySlug(name) {
+	return (name || "").toLowerCase().replace(/[\s-]+/g, "_");
+}
+
+/* Safe for use inside a single-quoted onclick attribute. */
+function urlPart(value) {
+	return encodeURIComponent(value || "").replace(/'/g, "%27");
+}
+
+/* SET "BACK TO PRODUCTS" TO RETURN TO THE TAB WE CAME FROM */
+document.addEventListener("DOMContentLoaded", function () {
+	const backLink = document.getElementById("backToShopLink");
+	if (!backLink || !category) return;
+
+	backLink.href = `shop.html?category=${urlPart(category)}`;
+});
 
 // These are initialized AFTER the template is injected
 let img = null;
@@ -137,6 +157,11 @@ function getCart() {
 	return JSON.parse(localStorage.getItem("cart")) || [];
 }
 
+/* Carts saved before the currency switch hold a single AED price. */
+function cartItemPrices(item) {
+	return { aed: item.price_aed ?? item.price, inr: item.price_inr };
+}
+
 function saveCart(cart) {
 	localStorage.setItem("cart", JSON.stringify(cart));
 }
@@ -148,7 +173,7 @@ function add_to_cart(el) {
 	const item_code = product.querySelector("[data-item-code]")?.innerText || "Item Code";
 	const item_name = product.querySelector(".product-title")?.innerText || "Item Name";
 	const qty_str = document.getElementById("qty-input")?.innerText?.trim() || "1";
-	const item_price = product.querySelector(".price")?.innerText?.trim() || "0.00";
+	const price_node = product.querySelector(".price [data-price]");
 	const item_size = document.getElementById("selectedSize")?.value || "N/A";
 	const firstThumb = document.querySelector(".product-thumbs img");
 	const item_image = firstThumb ? firstThumb.src : "";
@@ -159,7 +184,8 @@ function add_to_cart(el) {
 	const item_data = {
 		id: item_code,
 		name: item_name,
-		price: Number(item_price.replace(/[^\d.]/g, "")),
+		price_aed: Number(price_node?.dataset.aed || 0),
+		price_inr: Number(price_node?.dataset.inr || 0),
 		image: item_image,
 		qty: Number(qty),
 		size: item_size
@@ -308,9 +334,12 @@ function renderCart() {
 	let total = 0;
 	let whatsappText = "I'd like to place an order:%0A";
 
+	// One currency for the whole cart, so the total never mixes two.
+	const currency = NowazaCurrency.common(cart.map(cartItemPrices));
+
 	if (!cart.length) {
 		container.innerHTML = "<p style='text-align:center'>Cart is empty</p>";
-		totalEl.innerHTML = "0.00";
+		totalEl.innerHTML = NowazaCurrency.symbol(currency, 12) + "0.00";
 		checkoutBtn.style.pointerEvents = "none";  // ← disable
 		checkoutBtn.style.opacity = "0.4";          // ← dim it
 		return;
@@ -321,10 +350,11 @@ function renderCart() {
 
 	let html = "";
 	cart.forEach((item, index) => {
-		let item_total = item.price * item.qty;
+		const prices = cartItemPrices(item);
+		const item_total = NowazaCurrency.amount(prices, currency) * item.qty;
 		total += item_total;
 
-		whatsappText += `*${item.id}* - *${item.name}* ( *${item.size}* ) x ${item.qty} - ${item_total.toFixed(2)} AED %0A`;
+		whatsappText += `*${item.id}* - *${item.name}* ( *${item.size}* ) x ${item.qty} - ${item_total.toFixed(2)} ${currency} %0A`;
 
 		html += `
 			<div class="cart-item">
@@ -336,8 +366,7 @@ function renderCart() {
 					<h5 style="color: #000;">Size : ${item.size}</h5>
 					<div class="price-qty">
 						<p class="price">
-							<img src="images/aed.webp" style="height:15px;margin-top:-4px;padding-right:2px;">
-							<span>${item.price.toFixed(2)}</span>
+							${NowazaCurrency.priceTag(prices, { height: 15, currency: currency })}
 						</p>
 						<div class="qty modern-qty">
 							<button onclick="updateQty('${item.id}', '${item.size}', -1)">-</button>
@@ -352,11 +381,10 @@ function renderCart() {
 	});
 	container.innerHTML = html;
 
-	whatsappText += `%0ATotal: ${total.toFixed(2)} AED`;
+	whatsappText += `%0ATotal: ${total.toFixed(2)} ${currency}`;
 
 	totalEl.innerHTML = `
-		<img src="images/aed.webp" style="height:12px;margin-top:-4px;padding-right:2px;">
-		${total.toFixed(2)}
+		${NowazaCurrency.symbol(currency, 12)}${total.toFixed(2)}
 	`;
 
 	document.getElementById("checkout").href = `https://wa.me/+971566136798?text=${whatsappText}`;
@@ -400,7 +428,7 @@ function updateCartCount() {
    ======================= */
 
 function productDetailsTemplate(product) {
-	const price = product.item_price || "0.00";
+	const price = { aed: product.item_price, inr: product.item_price_inr };
 	const item_code = product.name || "";
 	const item_name = product.item_name || "";
 	const description = product.item_description || "No description available.";
@@ -461,7 +489,7 @@ function productDetailsTemplate(product) {
 			<div class="buy-row">
 				<button class="add-cart-btn" onclick="add_to_cart(this);" id="addToCartBtn" disabled>Add to Cart</button>
 			</div>
-			<div class="price">${price} <img src="images/aed.webp" style="height:17px; margin-left:5px; padding-right:2px;"/></div>
+			<div class="price">${NowazaCurrency.priceTag(price, { height: 17, position: "after" })}</div>
 			<p class="tax">Taxes are included.</p>
 		</div>
 	`;
@@ -475,9 +503,10 @@ function changeQty(val) {
 
 /* PRODUCT CARD TEMPLATE */
 function productCardTemplate(product, index) {
-	const price = product.item_price || "0.00";
+	const price = { aed: product.item_price, inr: product.item_price_inr };
 	const item_code = product.name || "";
 	const item_name = product.item_name || "";
+	const details_url = `product-details.html?code=${urlPart(item_code)}&category=${urlPart(categorySlug(product.item_category) || category)}`;
 
 	const images = product.images?.length
 		? product.images
@@ -517,14 +546,11 @@ function productCardTemplate(product, index) {
 			<div class="p-2" style="display:flex; justify-content:space-between; align-items:center;">
 				<div class="pricing">
 					<p class="price">
-						<span>
-							<img src="images/aed.webp" style="height:12px; margin-top:-2px; padding-right:2px;" />
-							${price}
-						</span>
+						${NowazaCurrency.priceTag(price)}
 					</p>
 				</div>
 			</div>
-			<div class="text p-2 pt-0" onclick="window.location.href='product-details.html?code=${item_code}'" style="cursor:pointer;">
+			<div class="text p-2 pt-0" onclick="window.location.href='${details_url}'" style="cursor:pointer;">
 				<h2 style="display:none;">${item_code}</h2>
 				<h3>${item_name}</h3>
 				<div class="d-flex margb">
@@ -619,62 +645,7 @@ function slidePrev(index) {
 	slider.style.transform = `translateX(-${sliderState[index] * 100}%)`;
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-
-    const dropdown = document.getElementById("currencyDropdown");
-    const toggle = document.getElementById("currencyToggle");
-    const flag = document.getElementById("currencyFlag");
-    const code = document.getElementById("currencyCode");
-    const options = dropdown.querySelectorAll(".currency-option");
-
-    toggle.addEventListener("click", function (e) {
-        e.stopPropagation();
-        dropdown.classList.toggle("open");
-    });
-
-    options.forEach(function (option) {
-
-        option.addEventListener("click", function () {
-
-            const selectedCode = this.dataset.code;
-            const selectedFlag = this.dataset.flag;
-
-            flag.src = selectedFlag;
-            flag.alt = selectedCode;
-            code.textContent = selectedCode;
-
-            options.forEach(item => item.classList.remove("active"));
-            this.classList.add("active");
-
-            dropdown.classList.remove("open");
-
-            localStorage.setItem("nowazaCurrency", selectedCode);
-
-            document.dispatchEvent(
-                new CustomEvent("currencyChanged", {
-                    detail: { currency: selectedCode }
-                })
-            );
-        });
-
-    });
-
-    // Restore saved currency
-    const savedCurrency = localStorage.getItem("nowazaCurrency");
-
-    if (savedCurrency) {
-        const savedOption = dropdown.querySelector(
-            '[data-code="' + savedCurrency + '"]'
-        );
-
-        if (savedOption) savedOption.click();
-    }
-
-    // Close dropdown on outside click
-    document.addEventListener("click", function (e) {
-        if (!dropdown.contains(e.target)) {
-            dropdown.classList.remove("open");
-        }
-    });
-
+/* Redraw the cart when the shopper switches currency. */
+document.addEventListener("currencyChanged", function () {
+	if (document.getElementById("cartModal")?.style.display === "flex") renderCart();
 });
