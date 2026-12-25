@@ -42,15 +42,18 @@ const NowazaCurrency = (function () {
 
 	/*
 		Returns the amount and the currency actually shown.
-		Falls back to AED when the INR price is missing, so a
-		product without an INR price never shows a wrong number.
+		Falls back to AED when the INR price is missing, so an
+		AED figure is never shown under a rupee sign. A product
+		with no price at all carries no such risk, so it follows
+		the selection and the switch stays visibly live.
 		Pass `wanted` to force a currency - see common().
 	*/
 	function resolve(prices, wanted) {
 		const aed = toNumber(prices.aed);
 		const inr = toNumber(prices.inr);
+		const currency = wanted || get();
 
-		if ((wanted || get()) === "INR" && inr > 0) {
+		if (currency === "INR" && (inr > 0 || aed <= 0)) {
 			return { amount: inr, currency: "INR" };
 		}
 		return { amount: aed, currency: "AED" };
