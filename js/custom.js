@@ -193,3 +193,35 @@ setTimeout(startNewSlider, 1000);
 setTimeout(startNewSlider, 2500);
 
 /* Currency dropdown and price rendering live in js/currency.js */
+
+const featureSwiper = new Swiper(".trending-slider", {
+    slidesPerView: 4,
+    spaceBetween: 20,
+    speed: 700,
+    loop: false,
+    grabCursor: true,
+
+    navigation: {
+        nextEl: ".feature-next",
+        prevEl: ".feature-prev",
+    },
+
+    breakpoints: {
+        0: {
+            slidesPerView: 1,
+            spaceBetween: 12
+        },
+        480: {
+            slidesPerView: 2,
+            spaceBetween: 15
+        },
+        768: {
+            slidesPerView: 3,
+            spaceBetween: 18
+        },
+        1024: {
+            slidesPerView: 4,
+            spaceBetween: 20
+        }
+    }
+});
