@@ -2409,7 +2409,6 @@ div#goog-gt-tt {
         gap: 6px;
         font-size: 13px;
     }
-}
 
     .currency-flag {
         width: 22px;
@@ -2418,5 +2417,168 @@ div#goog-gt-tt {
 
     .currency-options {
         width: 165px;
+    }
+}
+
+/* =========================================
+   SHIPPING ADDRESS POPUP
+========================================= */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.popup-overlay.open {
+    display: flex;
+}
+
+.popup-box {
+    background: #fff;
+    width: 420px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: scaleIn .3s ease;
+}
+
+.popup-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.popup-box input,
+.popup-box select {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.popup-box input:focus,
+.popup-box select:focus {
+    border-color: #003626;
+    outline: none;
+}
+
+.popup-box .field-row {
+    display: flex;
+    gap: 10px;
+}
+
+.field-wrap {
+    position: relative;
+    flex: 1;
+}
+
+.field-wrap.required-field::before {
+    content: "*";
+    color: #d9363e;
+    font-size: 18px;
+    font-weight: 700;
+    position: absolute;
+    top: -8px;
+    left: 12px;
+    background: #fff;
+    padding: 0 4px;
+    line-height: 1;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.popup-box .checkbox {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    margin: 10px 0 0;
+    gap: 8px;
+    font-weight: 400;
+}
+
+.popup-box .checkbox input {
+    width: auto;
+    margin: 0;
+}
+
+.popup-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+/* Scoped to the popup so Bootstrap's own .btn is left alone. */
+.popup-actions .popup-btn {
+    padding: 12px 16px;
+    border-radius: 2em / 5em;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.popup-actions .popup-btn.primary {
+    flex: 1;
+    color: #000;
+    background: linear-gradient(45deg, #D2AC47 0%, #F7EF8A 71%);
+}
+
+.popup-actions .popup-btn.secondary {
+    background: #eee;
+    color: #555;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.toast-msg {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    background: #333;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.3s ease;
+    z-index: 1001;
+}
+
+.toast-msg.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast-msg.toast-error {
+    background: linear-gradient(135deg, #d50000, #ff5252);
+}
+
+.toast-msg.toast-success {
+    background: linear-gradient(135deg, #00703c, #1a9e5d);
+}
+
+@media (max-width: 480px) {
+    .popup-box {
+        padding: 20px 16px;
+    }
+
+    .popup-box .field-row {
+        flex-direction: column;
+        gap: 0;
     }
 }

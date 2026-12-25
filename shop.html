@@ -156,8 +156,7 @@
 					<span>Total</span>
 					<strong><span data-price data-aed="0" data-inr="0" data-height="12"></span></strong>
 				</div>
-				<a id="checkout" href="https://wa.me/+971566136798?text=I'd like to place an order." target="_blank"
-					style="flex:1;">
+				<a id="checkout" href="#" style="flex:1;">
 					<button class="userlogin-button" style="width:100%;">
 						<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="black"
 							class="bi bi-bag-heart-fill" viewBox="0 0 16 16">
@@ -171,6 +170,77 @@
 		</div>
 	</div>
 	<!-- CART MODAL END -->
+
+	<!-- SHIPPING ADDRESS POPUP -->
+	<div id="customerPopup" class="popup-overlay">
+		<div class="popup-box">
+			<h2 class="popup-title">Shipping Address</h2>
+
+			<div class="field-wrap required-field">
+				<select id="custCountry">
+					<option value="" selected>Select Country</option>
+					<option>United Arab Emirates</option>
+					<option>India</option>
+					<option>Oman</option>
+					<option>Qatar</option>
+				</select>
+			</div>
+
+			<div class="field-row">
+				<div class="field-wrap required-field">
+					<input type="text" id="custFirstName" placeholder="First name" required>
+				</div>
+				<div class="field-wrap">
+					<input type="text" id="custLastName" placeholder="Last name">
+				</div>
+			</div>
+
+			<div class="field-wrap required-field">
+				<input type="text" id="custAddress" placeholder="Address" required>
+			</div>
+
+			<div class="field-wrap">
+				<input type="text" id="custApartment" placeholder="Apartment, suite, etc. (optional)">
+			</div>
+
+			<div class="field-row">
+				<div class="field-wrap" id="custEmirateWrap">
+					<select id="custEmirate">
+						<option value="" selected>Select Emirate</option>
+						<option value="Dubai">Dubai</option>
+						<option value="Abu Dhabi">Abu Dhabi</option>
+						<option value="Sharjah">Sharjah</option>
+						<option value="Ajman">Ajman</option>
+						<option value="Umm Al Quwain">Umm Al Quwain</option>
+						<option value="Ras Al Khaimah">Ras Al Khaimah</option>
+						<option value="Fujairah">Fujairah</option>
+					</select>
+				</div>
+				<div class="field-wrap">
+					<input type="text" id="custPost" placeholder="Post Code">
+				</div>
+			</div>
+
+			<div class="field-wrap required-field">
+				<input type="text" id="custCity" placeholder="City" required>
+			</div>
+
+			<div class="field-wrap required-field">
+				<input type="tel" id="custMobile" placeholder="Phone" required>
+			</div>
+
+			<label class="checkbox">
+				<input type="checkbox" id="saveInfo"> Save this information for next time
+			</label>
+
+			<div class="popup-actions">
+				<button type="button" class="popup-btn primary" onclick="NowazaCheckout.submit()">Continue</button>
+				<button type="button" class="popup-btn secondary" onclick="NowazaCheckout.close()">Cancel</button>
+			</div>
+
+		</div>
+	</div>
+	<!-- SHIPPING ADDRESS POPUP END -->
 
 	<section class="ftco-product">
 		<div class="container">
@@ -419,6 +489,7 @@
 	<script src="js/custom.js"></script>
 	<script src="js/currency.js"></script>
 	<script src="js/config.js"></script>
+	<script src="js/checkout.js"></script>
 	<script src="js/shop.js"></script>
 	<script src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'></script>
 

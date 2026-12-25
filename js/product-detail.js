@@ -332,7 +332,6 @@ function renderCart() {
 
 	container.innerHTML = "";
 	let total = 0;
-	let whatsappText = "I'd like to place an order:%0A";
 
 	// One currency for the whole cart, so the total never mixes two.
 	const currency = NowazaCurrency.common(cart.map(cartItemPrices));
@@ -354,7 +353,6 @@ function renderCart() {
 		const item_total = NowazaCurrency.amount(prices, currency) * item.qty;
 		total += item_total;
 
-		whatsappText += `*${item.id}* - *${item.name}* ( *${item.size}* ) x ${item.qty} - ${item_total.toFixed(2)} ${currency} %0A`;
 
 		html += `
 			<div class="cart-item">
@@ -381,13 +379,10 @@ function renderCart() {
 	});
 	container.innerHTML = html;
 
-	whatsappText += `%0ATotal: ${total.toFixed(2)} ${currency}`;
 
 	totalEl.innerHTML = `
 		${NowazaCurrency.symbol(currency, 12)}${total.toFixed(2)}
 	`;
-
-	document.getElementById("checkout").href = `https://wa.me/+971566136798?text=${whatsappText}`;
 }
 
 function updateQty(id, size, change) {
