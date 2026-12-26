@@ -847,6 +847,7 @@ div {
     letter-spacing: 2px;
     font-weight: 700;
     margin: 0;
+    color: #302a23;
 }
 
 /* SLIDER CONTAINER */
@@ -1117,22 +1118,39 @@ div {
     }
 }
 
+
+/* ==========================================
+   NOWAZA BOUTIQUE
+   PREMIUM CUSTOMER REVIEW SECTION
+========================================== */
+
 .fusionStyledWrap {
-    background: #e6dfc6;
-    padding: 50px 0;
+    background: #f5f1e9;
+    padding: 70px 0 60px;
     text-align: center;
     overflow: hidden;
+    position: relative;
 }
 
+/* SECTION HEADING */
+
 .fusionStyledTitle {
-    font-size: 28px;
-    margin-bottom: 5px;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #302a23;
+    margin: 0 0 10px;
 }
 
 .fusionStyledSub {
-    color: #555;
-    margin-bottom: 30px;
+    color: #9a805b;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    margin-bottom: 40px;
+    text-transform: uppercase;
 }
+
+/* SLIDER */
 
 .fusionSliderOuter {
     width: 100%;
@@ -1140,46 +1158,239 @@ div {
     position: relative;
 }
 
+.fusionSliderOuter::before,
+.fusionSliderOuter::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 75px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.fusionSliderOuter::before {
+    left: 0;
+    background: linear-gradient(
+        to right,
+        #f5f1e9,
+        transparent
+    );
+}
+
+.fusionSliderOuter::after {
+    right: 0;
+    background: linear-gradient(
+        to left,
+        #f5f1e9,
+        transparent
+    );
+}
+
+/* SLIDER TRACK */
+
 .fusionSliderTrack {
     display: flex;
-    gap: 25px;
+    align-items: stretch;
+    gap: 22px;
     width: max-content;
-    animation: fusionScroll 35s linear infinite;
+    animation: fusionScroll 40s linear infinite;
+    will-change: transform;
 }
 
 .fusionSliderOuter:hover .fusionSliderTrack {
     animation-play-state: paused;
 }
 
+/* ==========================================
+   CUSTOMER REVIEW CARD
+========================================== */
+
 .fusionCard {
-    width: 250px;
-    background: #fff;
-    border-radius: 8px;
-    overflow: hidden;
+    width: 300px;
+    height: 440px;
     flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #b9ad9a;
+    cursor: pointer;
+    isolation: isolate;
+
+    box-shadow:
+        0 8px 25px rgba(40, 32, 20, .10);
+
+    transition:
+        transform .45s ease,
+        box-shadow .45s ease;
 }
 
-.fusionCard img {
+.fusionCard:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 20px 45px rgba(40, 32, 20, .20);
+}
+
+/* CUSTOMER IMAGE */
+
+.fusionCard > img {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: 320px;
+    height: 100%;
     object-fit: cover;
     display: block;
+    z-index: -2;
+
+    transition: transform .9s ease;
 }
+
+.fusionCard:hover > img {
+    transform: scale(1.09);
+}
+
+/* REVIEW CONTENT OVERLAY */
+
+.fusionReviewContent {
+    position: absolute;
+    inset: 0;
+    padding: 19px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    text-align: left;
+    color: #fff;
+
+    background: linear-gradient(
+        180deg,
+        rgba(20,17,14,.38) 0%,
+        rgba(20,17,14,.04) 28%,
+        rgba(20,17,14,.30) 48%,
+        rgba(20,17,14,.92) 100%
+    );
+}
+
+/* TOP LABEL */
+
+.fusionReviewTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.fusionReviewLabel {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    padding: 8px 11px;
+
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 30px;
+
+    background: rgba(255,255,255,.13);
+    backdrop-filter: blur(8px);
+}
+
+.fusionReviewStars {
+    color: #f2d39b;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* BOTTOM CONTENT */
+
+.fusionReviewBottom {
+    width: 100%;
+}
+
+.fusionReviewVerified {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    color: #e8cda4;
+    margin-bottom: 10px;
+}
+
+/* CUSTOMER NAME */
 
 .fusionCard h4 {
-    margin: 10px 0 5px;
-    font-size: 16px;
+    font-size: 21px;
+    line-height: 1.3;
+    font-weight: 600;
+    color: #fff;
+
+    margin: 0 0 12px;
+
+    overflow-wrap: anywhere;
 }
+
+/* CUSTOMER REVIEW PARAGRAPH */
 
 .fusionCard p {
-    font-size: 14px;
-    color: #666;
-    margin-bottom: 15px;
-    padding: 0 10px;
+    color: rgba(255,255,255,.95);
+
+    font-size: 12px;
+    line-height: 1.75;
+
+    margin: 0;
+    padding-right: 5px;
+
+    max-height: 145px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overflow-wrap: anywhere;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,.5) transparent;
 }
 
-@keyframes fusionScroll {
+/* REVIEW SCROLLBAR */
 
+.fusionCard p::-webkit-scrollbar {
+    width: 3px;
+}
+
+.fusionCard p::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,.55);
+    border-radius: 10px;
+}
+
+/* BRAND FOOTER */
+
+.fusionReviewBrand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-top: 1px solid rgba(255,255,255,.35);
+
+    padding-top: 12px;
+    margin-top: 15px;
+}
+
+.fusionReviewBrand span:first-child {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #e8d5b7;
+}
+
+.fusionReviewBrand span:last-child {
+    color: #e8cda4;
+    font-size: 17px;
+}
+
+/* ==========================================
+   INFINITE SCROLL ANIMATION
+========================================== */
+
+@keyframes fusionScroll {
     0% {
         transform: translateX(0);
     }
@@ -1187,22 +1398,106 @@ div {
     100% {
         transform: translateX(-50%);
     }
-
 }
 
-/* Mobile */
+/* TABLET */
 
-@media(max-width:768px) {
+@media (max-width: 900px) {
+
+    .fusionStyledWrap {
+        padding: 60px 0 45px;
+    }
 
     .fusionCard {
-        width: 180px;
+        width: 260px;
+        height: 400px;
     }
-
-    .fusionCard img {
-        height: 230px;
-    }
-
 }
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .fusionStyledWrap {
+        padding: 48px 0 38px;
+    }
+
+    .fusionStyledTitle {
+        font-size: 25px;
+        letter-spacing: 1.5px;
+    }
+
+    .fusionStyledSub {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        margin-bottom: 28px;
+    }
+
+    .fusionSliderTrack {
+        gap: 14px;
+        animation-duration: 34s;
+    }
+
+    .fusionCard {
+        width: 220px;
+        height: 350px;
+        border-radius: 10px;
+    }
+
+    .fusionReviewContent {
+        padding: 14px;
+    }
+
+    .fusionReviewLabel {
+        font-size: 8px;
+        padding: 7px 9px;
+    }
+
+    .fusionReviewStars {
+        font-size: 11px;
+    }
+
+    .fusionCard h4 {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .fusionCard p {
+        font-size: 11px;
+        line-height: 1.65;
+        max-height: 115px;
+    }
+
+    .fusionReviewVerified {
+        font-size: 8px;
+    }
+
+    .fusionReviewBrand {
+        margin-top: 12px;
+        padding-top: 10px;
+    }
+
+    .fusionSliderOuter::before,
+    .fusionSliderOuter::after {
+        width: 20px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .fusionSliderTrack {
+        animation: none;
+    }
+
+    .fusionCard,
+    .fusionCard img {
+        transition: none;
+    }
+}
+
 
 .color-circle {
     width: 7px;

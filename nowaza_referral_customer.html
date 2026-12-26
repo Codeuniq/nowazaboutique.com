@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f1e5">
+<title>NOWAZA Boutique | Refer & Earn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c5a04b;--gold2:#92702f;--cream:#f7f1e5;--ink:#29271f;--muted:#817b70;--line:#e8dfce;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Roboto,Arial,sans-serif}
+button,input{font:inherit}.wrap{max-width:1050px;margin:auto;padding:28px 18px 55px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.brand{font:25px Marcellus,serif;letter-spacing:5px;color:var(--gold2)}.brand small{display:block;text-align:center;font:9px Roboto,sans-serif;letter-spacing:4px;margin-top:4px}
+.pill{border:1px solid var(--gold);color:var(--gold2);border-radius:30px;padding:9px 13px;font-size:10px;letter-spacing:1px}
+.hero{text-align:center;padding:25px 10px 35px}.eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold2);font-weight:700}.hero h1{font:clamp(36px,6vw,58px) Marcellus,serif;font-weight:400;line-height:1.12;margin:15px 0}.hero h1 span{color:var(--gold2)}.hero p{color:var(--muted);font-size:14px;line-height:1.8}
+.card{max-width:760px;margin:0 auto 22px;padding:30px;border-radius:19px;color:#fff8e8;background:radial-gradient(circle at 90% 5%,#ffffff2b,transparent 34%),linear-gradient(125deg,#514124,#b08a3e 58%,#80602d);box-shadow:0 16px 36px #71552b26}
+.cardtop,.stats{display:flex;justify-content:space-between;gap:15px}.cardbrand{font:21px Marcellus,serif;letter-spacing:4px}.cardtag{font-size:9px;letter-spacing:1.5px;border:1px solid #ffffff66;border-radius:20px;padding:8px 11px}
+.cardlabel{margin-top:34px;font-size:10px;letter-spacing:3px;opacity:.8}.code{font:clamp(28px,6vw,42px) Marcellus,serif;letter-spacing:4px;margin:10px 0 25px;overflow-wrap:anywhere}.stats{border-top:1px solid #ffffff55;padding-top:17px}.stats small{display:block;font-size:9px;opacity:.75;letter-spacing:1px;margin-bottom:6px}.stats strong{font-size:13px;font-weight:500}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:25px;margin:17px 0}.panel h2{font:23px Marcellus,serif;font-weight:400;margin:0 0 9px}.desc{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
+.field{margin-top:17px}.field label{display:block;font-size:10px;letter-spacing:1.5px;color:var(--muted);margin-bottom:8px}.field input{width:100%;padding:14px;border:1px solid var(--line);border-radius:8px;background:#fff;outline:none}.field input:focus{border-color:var(--gold)}
+.linkbox{display:flex;gap:10px;align-items:center;background:#fcfaf5;border:1px dashed var(--gold);padding:13px;border-radius:9px;margin:17px 0;min-width:0}.linkbox span{font-size:12px;color:var(--gold2);overflow-wrap:anywhere;flex:1;min-width:0}
+.btn{border:0;border-radius:7px;padding:13px 17px;font-size:11px;font-weight:700;letter-spacing:.5px;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-1px)}.gold{background:linear-gradient(120deg,#d2b15d,#a47c30);color:#fff}.dark{background:#29271f;color:white}.wa{background:#267b50;color:white}.outline{background:transparent;border:1px solid var(--gold);color:var(--gold2)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.actions .btn{flex:1}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}.step{background:#fcfaf5;border:1px solid var(--line);border-radius:11px;padding:17px 12px;text-align:center}.ico{width:38px;height:38px;border-radius:50%;background:#f3ead6;color:var(--gold2);display:grid;place-items:center;margin:0 auto 10px;font-size:18px}.step h3{font:15px Marcellus,serif;font-weight:400;margin:0 0 7px}.step p{font-size:11px;color:var(--muted);line-height:1.55;margin:0}
+.notice{background:#fff9e9;border:1px solid #ead9ae;border-radius:10px;padding:14px 15px;color:#6d5729;font-size:12px;line-height:1.7;margin-top:16px}
+.rewardrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px}.reward{border:1px solid var(--line);background:#fcfaf5;border-radius:11px;padding:19px}.reward h3{font:18px Marcellus,serif;font-weight:400;margin:8px 0}.reward p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}.points{font-size:11px;color:var(--gold2);font-weight:700;letter-spacing:1px;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:10px;letter-spacing:2px;padding:30px 0 0}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,100px);background:#29271f;color:white;padding:12px 18px;border-radius:8px;font-size:12px;transition:.25s;z-index:5;max-width:90%;text-align:center}.toast.show{transform:translate(-50%,0)}
+@media(max-width:650px){.wrap{padding:20px 13px 40px}.brand{font-size:21px}.hero{padding:22px 4px 28px}.card{padding:23px 19px}.steps{grid-template-columns:repeat(2,1fr)}.panel{padding:19px 15px}.rewardrow{grid-template-columns:1fr}.stats strong{font-size:12px}.linkbox{align-items:flex-start;flex-direction:column}.linkbox .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">NOWAZA<small>BOUTIQUE</small></div><div class="pill">REFER &amp; EARN</div></header>
+<section class="hero"><div class="eyebrow">THE NOWAZA REWARDS CLUB</div><h1>Share The Elegance.<br><span>Earn The Rewards.</span></h1><p>Invite friends to discover NOWAZA Boutique.<br>Every verified successful referral earns 10 points.</p></section>
+
+<section class="card">
+  <div class="cardtop"><div class="cardbrand">NOWAZA</div><div class="cardtag">YOUR REFERRAL PASS</div></div>
+  <div class="cardlabel">YOUR PERSONAL REFERRAL CODE</div>
+  <div class="code" id="refCode">NOWAZA-XXXXXX</div>
+  <div class="stats"><div><small>POINTS PER REFERRAL</small><strong>10 POINTS</strong></div><div><small>REWARD MILESTONE</small><strong>100 POINTS</strong></div><div><small>REWARD OPTIONS</small><strong>GIFT / DISCOUNT</strong></div></div>
+</section>
+
+<section class="panel">
+<h2>Your Referral Link</h2><p class="desc">Share this link with a friend. When they visit NOWAZA through your link, the referral code is added to their order enquiry on this device.</p>
+<div class="linkbox"><span id="refLink">Your referral link will appear here.</span><button class="btn outline" id="copyLink">COPY LINK</button></div>
+<div class="actions"><button class="btn wa" id="shareWA">SHARE ON WHATSAPP</button><button class="btn gold" id="shareNative">SHARE LINK</button></div>
+</section>
+
+<section class="panel">
+<h2>Customer Details</h2><p class="desc">Save a name and contact number on this device to personalise your referral pass. These details are not uploaded or shared with NOWAZA automatically.</p>
+<div class="field"><label for="customerName">YOUR NAME</label><input id="customerName" maxlength="70" placeholder="Enter your name"></div>
+<div class="field"><label for="customerPhone">YOUR MOBILE NUMBER</label><input id="customerPhone" maxlength="25" placeholder="Enter your mobile number"></div>
+<button class="btn dark" id="saveProfile" style="margin-top:13px;width:100%">SAVE ON THIS DEVICE</button>
+</section>
+
+<section class="panel" id="incomingPanel" hidden>
+<h2>Referral Invitation Detected</h2><p class="desc">This visit came through a NOWAZA referral link. Include the referral code below when you contact the boutique or place your order.</p>
+<div class="linkbox"><span id="incomingCode"></span><button class="btn outline" id="copyIncoming">COPY CODE</button></div>
+<button class="btn wa" id="orderWA" style="width:100%">SEND ORDER ENQUIRY WITH REFERRAL</button>
+</section>
+
+<section class="panel">
+<h2>How It Works</h2><p class="desc">A simple referral programme for NOWAZA customers.</p>
+<div class="steps">
+<div class="step"><div class="ico">↗</div><h3>Share</h3><p>Send your personal referral link to friends.</p></div>
+<div class="step"><div class="ico">♡</div><h3>Friend Orders</h3><p>Your friend contacts NOWAZA and shares your code.</p></div>
+<div class="step"><div class="ico">✦</div><h3>Verification</h3><p>NOWAZA checks the completed order and referral.</p></div>
+<div class="step"><div class="ico">🎁</div><h3>Get Rewarded</h3><p>NOWAZA confirms 10 points for a valid referral.</p></div>
+</div>
+<div class="notice"><strong>Reward rules</strong><br>1 verified successful referral = 10 points.<br>100 verified points = eligible for a gift or discount, subject to NOWAZA's confirmation and reward terms.</div>
+</section>
+
+<section class="panel">
+<h2>Redeem Your Rewards</h2><p class="desc">Once NOWAZA confirms that your balance has reached 100 points, contact the boutique to claim one of these rewards.</p>
+<div class="rewardrow">
+<div class="reward"><div class="ico">🎁</div><h3>Exclusive Gift</h3><p>Choose an eligible gift offered by NOWAZA Boutique.</p><div class="points">100 VERIFIED POINTS</div></div>
+<div class="reward"><div class="ico">✧</div><h3>Shopping Discount</h3><p>Request an eligible discount on a future purchase.</p><div class="points">100 VERIFIED POINTS</div></div>
+</div>
+<button class="btn wa" id="claimWA" style="width:100%;margin-top:16px">CONTACT NOWAZA ABOUT MY REWARD</button>
+</section>
+<footer>NOWAZA BOUTIQUE · THE ART OF ELEGANCE</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/*
+  FRONTEND-ONLY REFERRAL PAGE
+  Replace the WhatsApp number below with NOWAZA's full number:
+  country code + number, digits only. Example: 9715XXXXXXXX
+*/
+const NOWAZA_WHATSAPP = "9715XXXXXXXX";
+const PROFILE_KEY = "nowaza_referral_profile_v1";
+const CODE_KEY = "nowaza_referral_code_v1";
+const ATTRIBUTION_KEY = "nowaza_incoming_referral_v1";
+
+const $ = id => document.getElementById(id);
+function toast(message){const t=$("toast");t.textContent=message;t.classList.add("show");clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.classList.remove("show"),2800)}
+function makeCode(){const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let out="";for(let i=0;i<6;i++)out+=chars[Math.floor(Math.random()*chars.length)];return "NZ"+out}
+function getCode(){let c=localStorage.getItem(CODE_KEY);if(!c){c=makeCode();localStorage.setItem(CODE_KEY,c)}return c}
+function getReferralUrl(){const u=new URL(location.href);u.search="";u.hash="";u.searchParams.set("ref",getCode());return u.href}
+function getProfile(){try{return JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}")}catch(e){return {}}}
+function saveProfile(){const p={name:$("customerName").value.trim(),phone:$("customerPhone").value.trim()};localStorage.setItem(PROFILE_KEY,JSON.stringify(p));toast("Details saved on this device")}
+function openWhatsApp(message){if(NOWAZA_WHATSAPP.includes("X")){toast("Website setup required: add NOWAZA WhatsApp number in the code.");return}window.open("https://wa.me/"+NOWAZA_WHATSAPP+"?text="+encodeURIComponent(message),"_blank","noopener")}
+function incoming(){const params=new URLSearchParams(location.search);const ref=(params.get("ref")||"").trim().toUpperCase();if(!ref)return;if(ref===getCode())return;localStorage.setItem(ATTRIBUTION_KEY,ref);$("incomingCode").textContent=ref;$("incomingPanel").hidden=false}
+const code=getCode();$("refCode").textContent=code;$("refLink").textContent=getReferralUrl();
+const profile=getProfile();$("customerName").value=profile.name||"";$("customerPhone").value=profile.phone||"";
+incoming();
+$("saveProfile").addEventListener("click",saveProfile);
+$("copyLink").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(getReferralUrl());toast("Referral link copied")}catch(e){toast("Copy is unavailable. Please copy the link manually.")}});
+$("copyIncoming").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("incomingCode").textContent);toast("Referral code copied")}catch(e){toast("Please copy the referral code manually")}});
+$("shareWA").addEventListener("click",()=>openWhatsApp("Discover NOWAZA Boutique's collection! Use my referral link: "+getReferralUrl()));
+$("shareNative").addEventListener("click",async()=>{if(navigator.share){try{await navigator.share({title:"NOWAZA Boutique",text:"Discover NOWAZA Boutique using my referral link:",url:getReferralUrl()})}catch(e){}}else{try{await navigator.clipboard.writeText(getReferralUrl());toast("Referral link copied")}catch(e){toast("Please copy the link manually")}}});
+$("orderWA").addEventListener("click",()=>{const p=getProfile();openWhatsApp("Hello NOWAZA Boutique, I would like to enquire/place an order. I was referred by code: "+localStorage.getItem(ATTRIBUTION_KEY)+". My name: "+(p.name||"Not provided")+". My mobile: "+(p.phone||"Not provided")+". Please record this referral with my order.")});
+$("claimWA").addEventListener("click",()=>{const p=getProfile();openWhatsApp("Hello NOWAZA Boutique, I would like to check my verified referral points and reward eligibility. My referral code: "+getCode()+". Name: "+(p.name||"Not provided")+". Mobile: "+(p.phone||"Not provided")+". Please confirm my verified points and available gift/discount options.")});
+</script>
+</body>
+</html>
