@@ -41,34 +41,36 @@ const NowazaCurrency = (function () {
 	}
 
 	/*
+		True when showing these prices in INR cannot misrepresent
+		an AED figure: either there is a real INR price, or there
+		is no price at all. A zero carries no currency, so it
+		follows the selection and the switch stays visibly live.
+	*/
+	function inrIsSafe(prices) {
+		return toNumber(prices.inr) > 0 || toNumber(prices.aed) <= 0;
+	}
+
+	/*
 		Returns the amount and the currency actually shown.
 		Falls back to AED when the INR price is missing, so an
-		AED figure is never shown under a rupee sign. A product
-		with no price at all carries no such risk, so it follows
-		the selection and the switch stays visibly live.
+		AED figure is never shown under a rupee sign.
 		Pass `wanted` to force a currency - see common().
 	*/
 	function resolve(prices, wanted) {
-		const aed = toNumber(prices.aed);
-		const inr = toNumber(prices.inr);
-		const currency = wanted || get();
-
-		if (currency === "INR" && (inr > 0 || aed <= 0)) {
-			return { amount: inr, currency: "INR" };
+		if ((wanted || get()) === "INR" && inrIsSafe(prices)) {
+			return { amount: toNumber(prices.inr), currency: "INR" };
 		}
-		return { amount: aed, currency: "AED" };
+		return { amount: toNumber(prices.aed), currency: "AED" };
 	}
 
 	/*
 		The one currency a group of prices can all be shown in.
 		A cart total must not mix currencies, so a single item
-		without an INR price puts the whole group back in AED.
+		that would misrepresent its AED price puts the whole
+		group back in AED - same rule as resolve().
 	*/
 	function common(pricesList) {
-		const all_in_inr = pricesList.every(function (prices) {
-			return toNumber(prices.inr) > 0;
-		});
-		return all_in_inr ? get() : "AED";
+		return pricesList.every(inrIsSafe) ? get() : "AED";
 	}
 
 	function amount(prices, wanted) {
