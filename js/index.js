@@ -79,10 +79,35 @@ function modelFaceCard(product) {
 	const model_name = product.model_name || "Model";
 	const description = product.description || "No Description";
 	return `
-		<div class="fusionCard">
-			<img src="${product_image}" alt="${model_name}">
-			<h4>${model_name}</h4>
-			<p>${description}</p>
-		</div>
+		
+<div class="fusionCard">
+    <img src="${product_image}" alt="${model_name}">
+
+    <div class="fusionReviewContent">
+
+        <div class="fusionReviewTop">
+            <span ></span>
+            <span class="fusionReviewStars">★★★★★</span>
+        </div>
+
+        <div class="fusionReviewBottom">
+
+            <span class="fusionReviewVerified">
+                ✦ CUSTOMER EXPERIENCE
+            </span>
+
+            <h4>${model_name}</h4>
+
+            <p>${description}</p>
+
+            <div class="fusionReviewBrand">
+                <span>NOWAZA BOUTIQUE</span>
+                <span>♥</span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
 	`
 }
