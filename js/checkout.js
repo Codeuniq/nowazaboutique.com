@@ -1,219 +1,365 @@
+
 /* =======================================================
    NOWAZA CHECKOUT
    Captures the shipping address before handing the order
-   to WhatsApp. Shared by shop.html and product-details.html
-   so the order message is built in exactly one place.
+   to WhatsApp.
    ======================================================= */
 
 const NowazaCheckout = (function () {
 
-	const WHATSAPP_NUMBER = "971566136798";
-	const STORAGE_KEY = "customerDetails";
+    const WHATSAPP_NUMBER = "971566136798";
+    const STORAGE_KEY = "customerDetails";
 
-	/* The form fields, in the order they appear in the message. */
-	const FIELDS = {
-		country: "custCountry",
-		firstName: "custFirstName",
-		lastName: "custLastName",
-		address: "custAddress",
-		apartment: "custApartment",
-		emirate: "custEmirate",
-		post: "custPost",
-		city: "custCity",
-		mobile: "custMobile",
-	};
+    /* ---------- FORM FIELDS ---------- */
 
-	const REQUIRED = ["country", "firstName", "address", "city", "mobile"];
+    const FIELDS = {
+        country: "custCountry",
+        firstName: "custFirstName",
+        lastName: "custLastName",
+        address: "custAddress",
+        apartment: "custApartment",
+        emirate: "custEmirate",
+        post: "custPost",
+        city: "custCity",
+        mobile: "custMobile",
+        referral: "referralCode"
+    };
 
-	/* ---------- cart ---------- */
+    const REQUIRED = [
+        "country",
+        "firstName",
+        "address",
+        "city",
+        "mobile"
+    ];
 
-	function getCart() {
-		return JSON.parse(localStorage.getItem("cart")) || [];
-	}
+    /* ---------- CART ---------- */
 
-	/* Carts saved before the currency switch hold a single AED price. */
-	function itemPrices(item) {
-		return { aed: item.price_aed ?? item.price, inr: item.price_inr };
-	}
+    function getCart() {
+        return JSON.parse(localStorage.getItem("cart")) || [];
+    }
 
-	/* ---------- form ---------- */
+    /* Carts saved before the currency switch hold a single AED price. */
+    function itemPrices(item) {
+        return {
+            aed: item.price_aed ?? item.price,
+            inr: item.price_inr
+        };
+    }
 
-	function read() {
-		const values = {};
+    /* ---------- FORM ---------- */
 
-		Object.entries(FIELDS).forEach(function ([key, id]) {
-			values[key] = (document.getElementById(id)?.value || "").trim();
-		});
+    function read() {
 
-		return values;
-	}
+        const values = {};
 
-	function fill(saved) {
-		Object.entries(FIELDS).forEach(function ([key, id]) {
-			const field = document.getElementById(id);
-			if (field && saved[key]) field.value = saved[key];
-		});
-	}
+        Object.entries(FIELDS).forEach(function ([key, id]) {
 
-	/* The emirate list only makes sense for a UAE address. Shown until
-	   another country is picked, so the form opens looking complete. */
-	function syncEmirateField() {
-		const wrap = document.getElementById("custEmirateWrap");
-		if (!wrap) return;
+            values[key] = (
+                document.getElementById(id)?.value || ""
+            ).trim();
 
-		const country = document.getElementById("custCountry")?.value;
-		const show = !country || country === "United Arab Emirates";
+        });
 
-		wrap.style.display = show ? "" : "none";
-		if (!show) document.getElementById("custEmirate").value = "";
-	}
+        return values;
+    }
 
-	/* ---------- popup ---------- */
+    function fill(saved) {
 
-	function open() {
-		const popup = document.getElementById("customerPopup");
-		if (!popup) return;
+        Object.entries(FIELDS).forEach(function ([key, id]) {
 
-		if (!getCart().length) {
-			toast("Your cart is empty", "error");
-			return;
-		}
+            const field = document.getElementById(id);
 
-		let saved = {};
-		try {
-			saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-		} catch (e) {
-			saved = {};
-		}
+            if (field && saved[key]) {
+                field.value = saved[key];
+            }
 
-		if (Object.keys(saved).length) {
-			fill(saved);
-			document.getElementById("saveInfo").checked = true;
-		}
+        });
 
-		syncEmirateField();
-		popup.classList.add("open");
-		document.getElementById(FIELDS.firstName)?.focus();
-	}
+    }
 
-	function close() {
-		document.getElementById("customerPopup")?.classList.remove("open");
-	}
+    /* ---------- EMIRATE FIELD ---------- */
 
-	/* ---------- the order message ---------- */
+    function syncEmirateField() {
 
-	function orderMessage(customer) {
-		const cart = getCart();
+        const wrap = document.getElementById("custEmirateWrap");
 
-		// One currency for the whole order, so the total never mixes two.
-		const currency = NowazaCurrency.common(cart.map(itemPrices));
+        if (!wrap) return;
 
-		let total = 0;
-		let text = "I'd like to place an order:\n\n*Order Summary*\n";
+        const country =
+            document.getElementById("custCountry")?.value;
 
-		cart.forEach(function (item) {
-			const line = NowazaCurrency.amount(itemPrices(item), currency) * item.qty;
-			total += line;
+        const show =
+            !country || country === "United Arab Emirates";
 
-			text += `*${item.id}* - *${item.name}* (Size: ${item.size}) x ${item.qty}`
-				+ ` - ${line.toFixed(2)} ${currency}\n`;
-		});
+        wrap.style.display = show ? "" : "none";
 
-		text += `\nTotal: ${total.toFixed(2)} ${currency}\n`;
+        if (!show) {
+            document.getElementById("custEmirate").value = "";
+        }
 
-		text += `\n--------------------\n`;
-		text += `\n*Customer Information*\n\n`;
-		text += `Name: ${customer.firstName} ${customer.lastName}`.trim() + "\n";
-		text += `Mobile: ${customer.mobile}\n`;
+    }
 
-		text += `\n*Delivery Address*\n\n`;
-		text += `Address: ${customer.address}\n`;
-		if (customer.apartment) text += `Apartment: ${customer.apartment}\n`;
-		text += `City: ${customer.city}\n`;
-		if (customer.emirate) text += `Emirate: ${customer.emirate}\n`;
-		if (customer.post) text += `Post Code: ${customer.post}\n`;
-		text += `Country: ${customer.country}\n`;
+    /* ---------- POPUP ---------- */
 
-		return text;
-	}
+    function open() {
 
-	function submit() {
-		const customer = read();
+        const popup = document.getElementById("customerPopup");
 
-		const missing = REQUIRED.filter(function (key) {
-			return !customer[key];
-		});
+        if (!popup) return;
 
-		if (missing.length) {
-			toast("Please fill the required fields", "error");
-			document.getElementById(FIELDS[missing[0]])?.focus();
-			return;
-		}
+        if (!getCart().length) {
 
-		if (customer.mobile.replace(/\D/g, "").length < 7) {
-			toast("Please enter a valid phone number", "error");
-			document.getElementById(FIELDS.mobile).focus();
-			return;
-		}
+            toast("Your cart is empty", "error");
 
-		if (document.getElementById("saveInfo").checked) {
-			localStorage.setItem(STORAGE_KEY, JSON.stringify(customer));
-		} else {
-			localStorage.removeItem(STORAGE_KEY);
-		}
+            return;
+        }
 
-		const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(orderMessage(customer))}`;
+        let saved = {};
 
-		close();
-		window.open(url, "_blank");
-	}
+        try {
 
-	/* ---------- toast ---------- */
+            saved = JSON.parse(
+                localStorage.getItem(STORAGE_KEY) || "{}"
+            );
 
-	function toast(message, type) {
-		document.querySelector(".toast-msg")?.remove();
+        } catch (e) {
 
-		const el = document.createElement("div");
-		el.className = `toast-msg toast-${type || "success"}`;
-		el.textContent = message;
-		document.body.appendChild(el);
+            saved = {};
 
-		setTimeout(function () {
-			el.classList.add("show");
-		}, 50);
+        }
 
-		setTimeout(function () {
-			el.classList.remove("show");
-			setTimeout(function () {
-				el.remove();
-			}, 300);
-		}, 3000);
-	}
+        if (Object.keys(saved).length) {
 
-	/* ---------- wiring ---------- */
+            fill(saved);
 
-	document.addEventListener("DOMContentLoaded", function () {
-		const checkout = document.getElementById("checkout");
+            document.getElementById("saveInfo").checked = true;
 
-		if (checkout) {
-			checkout.addEventListener("click", function (e) {
-				e.preventDefault();
-				open();
-			});
-		}
+        }
 
-		document.getElementById("custCountry")?.addEventListener("change", syncEmirateField);
+        syncEmirateField();
 
-		// Close on the backdrop, never on the box itself.
-		document.getElementById("customerPopup")?.addEventListener("click", function (e) {
-			if (e.target === this) close();
-		});
+        popup.classList.add("open");
 
-		document.addEventListener("keydown", function (e) {
-			if (e.key === "Escape") close();
-		});
-	});
+        document.getElementById(FIELDS.firstName)?.focus();
 
-	return { open, close, submit, toast };
+    }
+
+    function close() {
+
+        document.getElementById("customerPopup")
+            ?.classList.remove("open");
+
+    }
+
+    /* ---------- ORDER MESSAGE ---------- */
+
+    function orderMessage(customer) {
+
+        const cart = getCart();
+
+        // One currency for the whole order.
+        const currency = NowazaCurrency.common(
+            cart.map(itemPrices)
+        );
+
+        let total = 0;
+
+        let text = "I'd like to place an order:\n\n*Order Summary*\n";
+
+        cart.forEach(function (item) {
+
+            const line =
+                NowazaCurrency.amount(itemPrices(item), currency) *
+                item.qty;
+
+            total += line;
+
+            text += `*${item.id}* - *${item.name}* (Size: ${item.size}) x ${item.qty}`
+                + ` - ${line.toFixed(2)} ${currency}\n`;
+
+        });
+
+        text += `\nTotal: ${total.toFixed(2)} ${currency}\n`;
+
+        text += `\n--------------------\n`;
+
+        text += `\n*Customer Information*\n\n`;
+
+        text += `Name: ${customer.firstName} ${customer.lastName}`.trim() + "\n";
+
+        text += `Mobile: ${customer.mobile}\n`;
+
+        text += `\n*Delivery Address*\n\n`;
+
+        text += `Address: ${customer.address}\n`;
+
+        if (customer.apartment) {
+            text += `Apartment: ${customer.apartment}\n`;
+        }
+
+        text += `City: ${customer.city}\n`;
+
+        if (customer.emirate) {
+            text += `Emirate: ${customer.emirate}\n`;
+        }
+
+        if (customer.post) {
+            text += `Post Code: ${customer.post}\n`;
+        }
+
+        text += `Country: ${customer.country}\n`;
+
+        // ---------- REFERRAL CODE ----------
+        // Only send referral code when customer enters it.
+
+        if (customer.referral) {
+
+            text += `Referral Code: ${customer.referral}\n`;
+
+        }
+
+        return text;
+
+    }
+
+    /* ---------- SUBMIT ---------- */
+
+    function submit() {
+
+        const customer = read();
+
+        const missing = REQUIRED.filter(function (key) {
+
+            return !customer[key];
+
+        });
+
+        if (missing.length) {
+
+            toast("Please fill the required fields", "error");
+
+            document.getElementById(FIELDS[missing[0]])?.focus();
+
+            return;
+
+        }
+
+        if (customer.mobile.replace(/\D/g, "").length < 7) {
+
+            toast("Please enter a valid phone number", "error");
+
+            document.getElementById(FIELDS.mobile).focus();
+
+            return;
+
+        }
+
+        /* ---------- SAVE CUSTOMER INFORMATION ---------- */
+
+        if (document.getElementById("saveInfo").checked) {
+
+            localStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(customer)
+            );
+
+        } else {
+
+            localStorage.removeItem(STORAGE_KEY);
+
+        }
+
+        /* ---------- WHATSAPP ---------- */
+
+        const url =
+            `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                orderMessage(customer)
+            )}`;
+
+        close();
+
+        window.open(url, "_blank");
+
+    }
+
+    /* ---------- TOAST ---------- */
+
+    function toast(message, type) {
+
+        document.querySelector(".toast-msg")?.remove();
+
+        const el = document.createElement("div");
+
+        el.className = `toast-msg toast-${type || "success"}`;
+
+        el.textContent = message;
+
+        document.body.appendChild(el);
+
+        setTimeout(function () {
+
+            el.classList.add("show");
+
+        }, 50);
+
+        setTimeout(function () {
+
+            el.classList.remove("show");
+
+            setTimeout(function () {
+
+                el.remove();
+
+            }, 300);
+
+        }, 3000);
+
+    }
+
+    /* ---------- WIRING ---------- */
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const checkout = document.getElementById("checkout");
+
+        if (checkout) {
+
+            checkout.addEventListener("click", function (e) {
+
+                e.preventDefault();
+
+                open();
+
+            });
+
+        }
+
+        document.getElementById("custCountry")
+            ?.addEventListener("change", syncEmirateField);
+
+        // Close on backdrop, never on the box itself.
+
+        document.getElementById("customerPopup")
+            ?.addEventListener("click", function (e) {
+
+                if (e.target === this) close();
+
+            });
+
+        document.addEventListener("keydown", function (e) {
+
+            if (e.key === "Escape") close();
+
+        });
+
+    });
+
+    return {
+        open,
+        close,
+        submit,
+        toast
+    };
 
 })();
