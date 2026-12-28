@@ -1116,3 +1116,203 @@ div#goog-gt-tt {
   margin: 0px 0 !important;
 
 }
+
+
+/* =========================================
+   NOWAZA LUXURY REFER & EARN BUTTON
+   PREMIUM EMERALD + CHAMPAGNE GOLD
+========================================= */
+
+.nowaza-refer-floating {
+    position: fixed;
+    right: 20px;
+    bottom: 100px;
+    z-index: 9997;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 14px 24px;
+
+    background: linear-gradient(
+        125deg,
+        #0B3027 0%,
+        #174D3D 35%,
+        #286B53 70%,
+        #B99A61 100%
+    );
+
+    color: #FFFDF5 !important;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+
+    border: 1px solid rgba(222,195,137,.8);
+    border-radius: 50px;
+
+    text-decoration: none !important;
+
+    box-shadow:
+        0 5px 15px rgba(11,48,39,.25),
+        0 2px 5px rgba(0,0,0,.08),
+        inset 0 1px 1px rgba(255,255,255,.22);
+
+    overflow: hidden;
+    transition: all .4s cubic-bezier(.2,.8,.2,1);
+}
+
+/* GOLDEN SHINE EFFECT */
+
+.nowaza-refer-floating::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,.28),
+        transparent
+    );
+
+    transform: skewX(-25deg);
+    transition: left .7s ease;
+}
+
+.nowaza-refer-floating:hover::before {
+    left: 150%;
+}
+
+/* HOVER EFFECT */
+
+.nowaza-refer-floating:hover {
+    transform: translateY(-4px);
+
+    background: linear-gradient(
+        125deg,
+        #08271F,
+        #17543F,
+        #C5A66B
+    );
+
+    color: #FFFFFF !important;
+    border-color: #E7D3A3;
+
+    box-shadow:
+        0 10px 28px rgba(11,48,39,.30),
+        0 0 15px rgba(197,166,107,.20);
+}
+
+/* ICON */
+
+.nowaza-refer-floating span {
+    position: relative;
+    z-index: 2;
+}
+
+.refer-gift {
+    font-size: 19px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: transform .4s ease;
+}
+
+.nowaza-refer-floating:hover .refer-gift {
+    transform: rotate(-12deg) scale(1.18);
+}
+
+/* ARROW */
+
+.refer-arrow {
+    font-size: 18px;
+    color: #F1D99F;
+
+    transition: transform .35s ease;
+}
+
+.nowaza-refer-floating:hover .refer-arrow {
+    transform: translateX(5px);
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .nowaza-refer-floating {
+        right: 12px;
+        bottom: 90px;
+
+        padding: 8px 13px;
+
+        font-size: 10px;
+        letter-spacing: .5px;
+        gap: 6px;
+
+        border-radius: 25px;
+    }
+
+    .refer-gift {
+        font-size: 14px;
+    }
+
+    .refer-arrow {
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .nowaza-refer-floating {
+        right: 10px;
+        bottom: 85px;
+
+        padding: 7px 11px;
+
+        font-size: 9px;
+        letter-spacing: .4px;
+        gap: 5px;
+
+        border-radius: 22px;
+    }
+
+    .refer-gift {
+        font-size: 12px;
+    }
+
+    .refer-arrow {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================
+   TOUCH DEVICE
+========================================= */
+
+@media (hover: none) {
+
+    .nowaza-refer-floating:hover {
+        transform: none;
+    }
+
+}
