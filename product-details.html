@@ -162,74 +162,105 @@
 	<!-- CART MODAL END -->
 
 	<!-- SHIPPING ADDRESS POPUP -->
-	<div id="customerPopup" class="popup-overlay">
-		<div class="popup-box">
-			<h2 class="popup-title">Shipping Address</h2>
+	
+<div id="customerPopup" class="popup-overlay">
+    <div class="popup-box">
 
-			<div class="field-wrap required-field">
-				<select id="custCountry">
-					<option value="" selected>Select Country</option>
-					<option>United Arab Emirates</option>
-					<option>India</option>
-					<option>Oman</option>
-					<option>Qatar</option>
-				</select>
-			</div>
+        <h2 class="popup-title">Shipping Address</h2>
 
-			<div class="field-row">
-				<div class="field-wrap required-field">
-					<input type="text" id="custFirstName" placeholder="First name" required>
-				</div>
-				<div class="field-wrap">
-					<input type="text" id="custLastName" placeholder="Last name">
-				</div>
-			</div>
+        <div class="field-wrap required-field">
+            <select id="custCountry">
+                <option value="" selected>Select Country</option>
+                <option>United Arab Emirates</option>
+                <option>India</option>
+                <option>Oman</option>
+                <option>Qatar</option>
+            </select>
+        </div>
 
-			<div class="field-wrap required-field">
-				<input type="text" id="custAddress" placeholder="Address" required>
-			</div>
+        <div class="field-row">
+            <div class="field-wrap required-field">
+                <input type="text" id="custFirstName"
+                    placeholder="First name" required>
+            </div>
 
-			<div class="field-wrap">
-				<input type="text" id="custApartment" placeholder="Apartment, suite, etc. (optional)">
-			</div>
+            <div class="field-wrap">
+                <input type="text" id="custLastName"
+                    placeholder="Last name">
+            </div>
+        </div>
 
-			<div class="field-row">
-				<div class="field-wrap" id="custEmirateWrap">
-					<select id="custEmirate">
-						<option value="" selected>Select Emirate</option>
-						<option value="Dubai">Dubai</option>
-						<option value="Abu Dhabi">Abu Dhabi</option>
-						<option value="Sharjah">Sharjah</option>
-						<option value="Ajman">Ajman</option>
-						<option value="Umm Al Quwain">Umm Al Quwain</option>
-						<option value="Ras Al Khaimah">Ras Al Khaimah</option>
-						<option value="Fujairah">Fujairah</option>
-					</select>
-				</div>
-				<div class="field-wrap">
-					<input type="text" id="custPost" placeholder="Post Code">
-				</div>
-			</div>
+        <div class="field-wrap required-field">
+            <input type="text" id="custAddress"
+                placeholder="Address" required>
+        </div>
 
-			<div class="field-wrap required-field">
-				<input type="text" id="custCity" placeholder="City" required>
-			</div>
+        <div class="field-wrap">
+            <input type="text" id="custApartment"
+                placeholder="Apartment, suite, etc. (optional)">
+        </div>
 
-			<div class="field-wrap required-field">
-				<input type="tel" id="custMobile" placeholder="Phone" required>
-			</div>
+        <div class="field-row">
+            <div class="field-wrap" id="custEmirateWrap">
+                <select id="custEmirate">
+                    <option value="" selected>Select Emirate</option>
+                    <option value="Dubai">Dubai</option>
+                    <option value="Abu Dhabi">Abu Dhabi</option>
+                    <option value="Sharjah">Sharjah</option>
+                    <option value="Ajman">Ajman</option>
+                    <option value="Umm Al Quwain">Umm Al Quwain</option>
+                    <option value="Ras Al Khaimah">Ras Al Khaimah</option>
+                    <option value="Fujairah">Fujairah</option>
+                </select>
+            </div>
 
-			<label class="checkbox">
-				<input type="checkbox" id="saveInfo"> Save this information for next time
-			</label>
+            <div class="field-wrap">
+                <input type="text" id="custPost"
+                    placeholder="Post Code">
+            </div>
+        </div>
 
-			<div class="popup-actions">
-				<button type="button" class="popup-btn primary" onclick="NowazaCheckout.submit()">Continue</button>
-				<button type="button" class="popup-btn secondary" onclick="NowazaCheckout.close()">Cancel</button>
-			</div>
+        <div class="field-wrap required-field">
+            <input type="text" id="custCity"
+                placeholder="City" required>
+        </div>
 
-		</div>
-	</div>
+        <div class="field-wrap required-field">
+            <input type="tel" id="custMobile"
+                placeholder="Phone" required>
+        </div>
+
+		 <!-- REFERRAL CODE FIELD -->
+        <div class="field-wrap">
+            <input type="text"
+                id="referralCode"
+                placeholder="Referral Code (Optional)">
+        </div>
+
+        <label class="checkbox">
+            <input type="checkbox" id="saveInfo">
+            Save this information for next time
+        </label>
+
+        <div class="popup-actions">
+
+            <button type="button"
+                class="popup-btn primary"
+                onclick="NowazaCheckout.submit()">
+                Continue
+            </button>
+
+            <button type="button"
+                class="popup-btn secondary"
+                onclick="NowazaCheckout.close()">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
 	<!-- SHIPPING ADDRESS POPUP END -->
 
 	<section class="product-details">
@@ -324,7 +355,7 @@
 				&copy; Copyright <strong>NOWAZA</strong>. All Rights Reserved
 			</div>
 			<div class="credits" style="color: white;">
-				Developed by <a class="" href="https://vuextech.com/" target="_blank">
+				Developed by <a class="" href="https://faisan333.github.io/Faisan.github.io/" target="_blank">
 					<!-- <i class="bi bi-instagram" style="width:16px;height:16px;color:#C13584;"></i> -->
 					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#D4AF37"
 						class="bi bi-code-square" viewBox="0 0 16 16">
