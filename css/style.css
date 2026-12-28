@@ -919,7 +919,7 @@ border-radius:15px;
 box-shadow:0 10px 30px rgba(0,0,0,.2);
 overflow:hidden;
 display:none;
-z-index:999;
+z-index: 10000;
 }
 
 
