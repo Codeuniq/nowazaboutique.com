@@ -415,7 +415,7 @@ footer{
  <div class="cardlabel">YOUR PERSONAL REFERRAL CODE</div>
 
  <div class="code" id="refCode">
-  NZBQT + NUMBER
+  NZBTQ + NUMBER
  </div>
 
  <div class="stats">
@@ -682,7 +682,7 @@ function getCode(){
 
  if(!phone) return "";
 
- return "NZBQT" + phone.replace(/\D/g,"");
+ return "NZBTQ" + phone.replace(/\D/g,"");
 
 }
 
@@ -694,7 +694,7 @@ function updateScreen(){
  const code = getCode();
 
  $("refCode").textContent =
-  code || "NZBQT + NUMBER";
+  code || "NZBTQ + NUMBER";
 
  $("shareCodePreview").textContent =
   code || "Enter your mobile number first";
