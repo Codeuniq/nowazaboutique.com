@@ -316,8 +316,8 @@
 }
 
 .size-circle {
-    width: 42px;
-    height: 42px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     border: 2px solid #e0cbb0;
     display: flex;
